@@ -38,7 +38,7 @@
   --bg-2:#e9e6dc;
   --card:#faf9f5;
   --ink:#101319;
-  --mute:#5d6470;
+  --mute:#565d69;
   --line:rgba(16,19,25,.13);
   --line-2:rgba(16,19,25,.07);
   --cobalt:#2338ff;
@@ -57,7 +57,7 @@
   --bg-2:#10141a;
   --card:#12161d;
   --ink:#eceae3;
-  --mute:#8d94a1;
+  --mute:#9aa1ad;
   --line:rgba(236,234,227,.14);
   --line-2:rgba(236,234,227,.07);
   --cobalt:#6f80ff;
@@ -225,9 +225,9 @@ h1.title .sig::after{content:'';position:absolute;left:0;right:0;bottom:.06em;he
 .plist button .n{font-family:var(--mono);font-size:.75rem}
 .plist button .t{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.02em;line-height:1}
 .plist button .a{opacity:0;transform:translateX(-8px);transition:all .3s;color:var(--signal)}
-.plist button[aria-selected=true]{color:var(--ink);padding-left:.8rem}
-.plist button[aria-selected=true] .t{color:var(--cobalt)}
-.plist button[aria-selected=true] .a{opacity:1;transform:none}
+.plist button[aria-current=true]{color:var(--ink);padding-left:.8rem}
+.plist button[aria-current=true] .t{color:var(--cobalt)}
+.plist button[aria-current=true] .a{opacity:1;transform:none}
 .panel{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .panel-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
 .panel-body{padding:1.6rem 1.4rem 1.5rem;animation:fadeup .5s cubic-bezier(.2,.8,.2,1)}
@@ -312,6 +312,19 @@ footer{padding:2.5rem 0 3rem}
 .wa{margin-top:1rem;display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.8rem;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:999px;padding:.55rem 1.1rem;transition:all .3s}
 .wa:hover{background:#25d366;border-color:#25d366;color:#101319}
 
+/* accessibilité */
+.skip{position:fixed;left:1rem;top:-5rem;z-index:500;background:var(--ink);color:var(--bg);padding:.75rem 1.2rem;border-radius:999px;font-weight:500;transition:top .2s}
+.skip:focus{top:1rem}
+.node:focus{outline:none}
+.node:focus-visible rect{stroke:var(--signal);stroke-width:2.5}
+#main:focus{outline:none}
+
+/* schémas de projet + panneau mobile (accordéon) */
+.dgm svg{display:block;width:100%;height:auto;background:var(--bg)}
+.dgm .node{cursor:default}
+.plist li{scroll-margin-top:96px}
+.plist li.panel-li{list-style:none;border-bottom:0;padding:.4rem 0 1.4rem;animation:none}
+
 /* palette de commandes */
 .cmd{position:fixed;inset:0;z-index:300;display:none;align-items:flex-start;justify-content:center;padding:14vh 1rem 1rem;background:rgba(10,12,16,.45);backdrop-filter:blur(6px)}
 .cmd.open{display:flex}
@@ -348,8 +361,10 @@ footer{padding:2.5rem 0 3rem}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
 }
 </style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#main" data-i="skip">Aller au contenu</a>
 <div class="bggrid"></div>
 
 <header class="nav">
@@ -369,14 +384,14 @@ footer{padding:2.5rem 0 3rem}
   </div>
 </header>
 
-<nav class="mnav" id="mnav" aria-label="Menu mobile">
+<nav class="mnav" id="mnav" aria-label="Menu mobile" inert>
   <a href="#about"><span data-i="n_about">Profil</span><small>01</small></a>
   <a href="#skills"><span data-i="n_skills">Compétences</span><small>02</small></a>
   <a href="#projects"><span data-i="n_projects">Projets</span><small>03</small></a>
   <a href="#contact"><span data-i="n_contact">Contact</span><small>04</small></a>
 </nav>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HERO -->
 <section id="home" class="hero">
   <div class="wrap">
@@ -403,7 +418,7 @@ footer{padding:2.5rem 0 3rem}
 
       <figure class="fig rv" aria-label="Schéma d'architecture interactif">
         <div class="fig-head"><span class="label" data-i="fig_head">FIG. 01 — Architecture type</span><span class="dots"><i></i><i></i><i></i></span></div>
-        <svg viewBox="0 0 640 350" role="img" aria-label="Clients Flutter et Web vers une API Laravel, puis SQL Server, MySQL et Oracle">
+        <svg viewBox="0 0 640 350" role="group" aria-label="Clients Flutter et Web vers une API Laravel, puis SQL Server, MySQL et Oracle">
           <defs>
             <path id="p1" d="M150,180 H260"/>
             <path id="p2" d="M380,180 C432,180 440,90 490,90"/>
@@ -557,20 +572,21 @@ footer{padding:2.5rem 0 3rem}
 </footer>
 
 <div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Palette de commandes">
-  <div class="cmd-box"><input id="cmdIn" autocomplete="off"><ul class="cmd-list" id="cmdList"></ul></div>
+  <div class="cmd-box"><input id="cmdIn" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list"><ul class="cmd-list" id="cmdList" role="listbox"></ul></div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 let LANG = localStorage.getItem('lang') || ((navigator.language||'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
 const pick = s => s.includes('|') ? s.split('|')[LANG==='fr'?0:1] : s;       // "fr|en"
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tr = ([fr,en]) => LANG==='fr' ? fr : en;
 const toast = m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)};
 
 /* ---------- textes statiques EN (le FR est lu dans le HTML) ---------- */
 const EN={
- n_about:'Profile',n_skills:'Skills',n_projects:'Projects',n_contact:'Contact',n_cta:'Get in touch',n_search:'Search',
+ skip:'Skip to content',n_about:'Profile',n_skills:'Skills',n_projects:'Projects',n_contact:'Contact',n_cta:'Get in touch',n_search:'Search',
  h_tag:'Software engineer · Full-Stack · Mobile · DBA — Djibouti',
  h_title:'<em>Reliable</em> systems,<br>from the screen to the <span class="sig">database</span>.',
  h_lede:'I design and ship <b>web and mobile</b> applications and run the <b>databases</b> behind them. Digital services built for citizens, administrations and the teams who operate them.',
@@ -647,6 +663,51 @@ const P=[
 const esc=s=>s.replace(/&/g,'&amp;');
 const pad=n=>String(n).padStart(2,'0');
 let filter='feat', cur=0, view=[];
+const work=$('.work'), panel=$('.panel'), mq=matchMedia('(max-width:1000px)');
+const panelLi=document.createElement('li'); panelLi.className='panel-li';
+function placePanel(){                       // mobile : le détail s'ouvre sous le projet choisi
+  const lis=$$('#plist > li:not(.panel-li)');
+  if(mq.matches && lis[cur]){ panelLi.appendChild(panel); lis[cur].after(panelLi); }
+  else { work.appendChild(panel); panelLi.remove(); }
+}
+function scrollToSel(){
+  if(!mq.matches) return;
+  requestAnimationFrame(()=>{const li=$$('#plist > li:not(.panel-li)')[cur]; if(li) li.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})});
+}
+mq.addEventListener('change',placePanel);
+
+/* ---- schémas d'architecture des projets sans capture ---- */
+const DG={
+ 'e-CVR CNSS':{nodes:[['a','App CNSS&MOI','Vidéo + infos|Video + info',20,95],['b','API Laravel','Orchestration',250,95],['c','Analyse IA|AI analysis','Qdrant · faciale|Qdrant · face match',480,20],['d','Agents CNSS|CNSS agents','Web · validation',480,170]],edges:[['a','b'],['b','c'],['b','d'],['d','a',1]]},
+ 'CNSS&MOI':{nodes:[['a','App mobile|Mobile app','Flutter',20,30],['b','Portail web|Web portal','Laravel',20,170],['c','API','',250,100],['d','Base CNSS|CNSS database','Données assurés|Member data',480,100]],edges:[['a','c'],['b','c'],['c','d']]},
+ 'MyAfia':{nodes:[['a','App mobile|Mobile app','Flutter',20,100],['b','API','',250,100],['c','Rendez-vous|Appointments','Proches inclus|Relatives included',480,30],['d','Dossier médical|Medical record','',480,170]],edges:[['a','b'],['b','c'],['b','d']]}
+};
+function genericSpec(p){
+  const n=p.f.length, w=Math.min(150,Math.floor((600-(n-1)*46)/n)), gap=n>1?(600-n*w)/(n-1):0;
+  return {nodes:p.f.map((l,i)=>['n'+i,l,'',Math.round(20+i*(w+gap)),115,w]), edges:p.f.slice(1).map((_,i)=>['n'+i,'n'+(i+1)])};
+}
+function ePath(a,b,back){
+  const H=70;
+  if(back){const x1=a.x+a.w/2,y1=a.y+H,x2=b.x+b.w/2,y2=b.y+H,m=Math.max(y1,y2)+50;return `M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`}
+  const x1=a.x+a.w,y1=a.y+H/2,x2=b.x,y2=b.y+H/2,mx=(x1+x2)/2;
+  return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+}
+let dgUid=0;
+function diagram(p){
+  const spec=DG[p.t]||genericSpec(p), H=70, uid=++dgUid, N={};
+  spec.nodes.forEach(([id,l,s,x,y,w])=>N[id]={l:pick(l),s:s?pick(s):'',x,y,w:w||140});
+  const E=spec.edges.map(([a,b,back],k)=>({d:ePath(N[a],N[b],back),back:!!back,id:`dg${uid}e${k}`}));
+  const defs=E.map(e=>`<path id="${e.id}" d="${e.d}"/>`).join('');
+  const wires=E.map(e=>`<use href="#${e.id}" class="wire${e.back?' dash':''}"/>`).join('');
+  const pk=REDUCED?'':E.map((e,k)=>[0,1].map(j=>`<g><circle class="pkt-glow" r="7"/><circle class="pkt" r="3.2"/><animateMotion dur="${(2.2+k*.35).toFixed(2)}s" begin="${(j*1.1+k*.25).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${e.id}"/></animateMotion></g>`).join('')).join('');
+  const nodes=Object.values(N).map(n=>{
+    const fs=n.w<130?13:15, cx=n.x+n.w/2, ty=n.s?n.y+H/2-3:n.y+H/2+5;
+    return `<g class="node"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${H}" rx="12"/><text x="${cx}" y="${ty}" text-anchor="middle" style="font-size:${fs}px">${esc(n.l)}</text>${n.s?`<text class="sub" x="${cx}" y="${n.y+H/2+16}" text-anchor="middle">${esc(n.s)}</text>`:''}</g>`;
+  }).join('');
+  const label=Object.values(N).map(n=>n.l).join(' → ');
+  return `<figure class="shot dgm"><div class="bar"><i></i><i></i><i></i><span>${tr(['schéma · architecture','diagram · architecture'])}</span></div><svg viewBox="0 0 640 300" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${wires}${pk}${nodes}</svg></figure>`;
+}
+const visual=p=>p.img?shot(p):diagram(p);
 
 function renderFilters(){
   const keys=['feat','all','mobile','web','desktop','ia'];
@@ -658,7 +719,8 @@ function renderFilters(){
 function renderList(keep){
   view=P.filter(p=>filter==='all'||(filter==='feat'?p.feat:p.c.includes(filter)));
   if(!keep) cur=0;
-  $('#plist').innerHTML=view.map((p,i)=>`<li style="animation-delay:${i*40}ms"><button type="button" aria-selected="false" data-idx="${i}"><span class="n">${pad(i+1)}</span><span class="t">${esc(pick(p.t))}</span><i class="fas fa-arrow-right a"></i></button></li>`).join('');
+  work.appendChild(panel);                    // sort le panneau avant de reconstruire la liste
+  $('#plist').innerHTML=view.map((p,i)=>`<li style="animation-delay:${i*40}ms"><button type="button" data-idx="${i}"><span class="n">${pad(i+1)}</span><span class="t">${esc(pick(p.t))}</span><i class="fas fa-arrow-right a"></i></button></li>`).join('');
   sel(cur);
 }
 function shot(p){
@@ -669,14 +731,15 @@ function shot(p){
 }
 function sel(i){
   cur=(i+view.length)%view.length;const p=view[cur];
-  $$('#plist button').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+  $$('#plist button').forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   $('#pmeta').textContent=`${tr(UI.proj)} ${pad(cur+1)} / ${pad(view.length)}`;
-  $('#pbody').innerHTML=`${shot(p)}<h3>${esc(pick(p.t))}</h3><p>${esc(tr(p.d))}</p><div class="flow">${p.f.map(x=>`<span>${esc(pick(x))}</span>`).join('<i class="fas fa-chevron-right"></i>')}</div><div class="chips">${p.k.map(x=>`<span class="chip">${esc(pick(x))}</span>`).join('')}</div><div class="plinks">${p.url?`<a class="btn plink primary" href="${p.url}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>${tr(UI.live)}</a>`:''}${p.g?`<a class="btn plink" href="${GH+p.g}" target="_blank" rel="noopener"><i class="fab fa-github"></i>${tr(UI.gh)}</a>`:''}</div>`;
+  $('#pbody').innerHTML=`${visual(p)}<h3>${esc(pick(p.t))}</h3><p>${esc(tr(p.d))}</p><div class="flow">${p.f.map(x=>`<span>${esc(pick(x))}</span>`).join('<i class="fas fa-chevron-right"></i>')}</div><div class="chips">${p.k.map(x=>`<span class="chip">${esc(pick(x))}</span>`).join('')}</div><div class="plinks">${p.url?`<a class="btn plink primary" href="${p.url}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>${tr(UI.live)}</a>`:''}${p.g?`<a class="btn plink" href="${GH+p.g}" target="_blank" rel="noopener"><i class="fab fa-github"></i>${tr(UI.gh)}</a>`:''}</div>`;
+  placePanel();
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderList()});
-$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b)sel(+b.dataset.idx)});
-$('#plist').addEventListener('mouseover',e=>{const b=e.target.closest('button[data-idx]');if(b&&matchMedia('(hover:hover)').matches&&+b.dataset.idx!==cur)sel(+b.dataset.idx)});
-$('#prev').onclick=()=>sel(cur-1);$('#next').onclick=()=>sel(cur+1);
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b){sel(+b.dataset.idx);scrollToSel()}});
+$('#plist').addEventListener('mouseover',e=>{const b=e.target.closest('button[data-idx]');if(b&&!mq.matches&&matchMedia('(hover:hover)').matches&&+b.dataset.idx!==cur)sel(+b.dataset.idx)});
+$('#prev').onclick=()=>{sel(cur-1);scrollToSel()};$('#next').onclick=()=>{sel(cur+1);scrollToSel()};
 
 /* ---------- compétences : niveaux ---------- */
 function renderLevels(){
@@ -712,7 +775,7 @@ const clk=$('#clock');
 (function tick(){clk.textContent=new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Djibouti',hour:'2-digit',minute:'2-digit'});setTimeout(tick,10000)})();
 $('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);$('meta[name=theme-color]').content=n==='dark'?'#0b0d11':'#f2f0e9'};
 const mnav=$('#mnav'),burger=$('#burger');
-function menu(open){mnav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.innerHTML=`<i class="fas fa-${open?'xmark':'bars'}"></i>`;document.body.style.overflow=open?'hidden':''}
+function menu(open){mnav.classList.toggle('open',open);mnav.inert=!open;$('main').inert=open;$('footer').inert=open;burger.setAttribute('aria-expanded',open);burger.innerHTML=`<i class="fas fa-${open?'xmark':'bars'}"></i>`;document.body.style.overflow=open?'hidden':'';if(open)$('a',mnav).focus()}
 burger.onclick=()=>menu(!mnav.classList.contains('open'));
 mnav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('resize',()=>{if(innerWidth>1000)menu(false)});
@@ -723,7 +786,7 @@ addEventListener('scroll',spy,{passive:true});spy();
 
 /* ---------- schéma ---------- */
 const NS='http://www.w3.org/2000/svg';
-[['p1',2.4,0],['p1',2.4,1.2],['p2',2.8,.4],['p3',2.2,.9],['p4',3,1.5],['p5',1.8,.3],['p3',2.2,2],['p2',2.8,1.8]].forEach(([id,d,b])=>{
+(REDUCED?[]:[['p1',2.4,0],['p1',2.4,1.2],['p2',2.8,.4],['p3',2.2,.9],['p4',3,1.5],['p5',1.8,.3],['p3',2.2,2],['p2',2.8,1.8]]).forEach(([id,d,b])=>{
   const g=document.createElementNS(NS,'g');
   g.innerHTML=`<circle class="pkt-glow" r="7"/><circle class="pkt" r="3.2"/><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" rotate="auto"><mpath href="#${id}"/></animateMotion>`;
   $('#pkts').appendChild(g);
@@ -731,7 +794,8 @@ const NS='http://www.w3.org/2000/svg';
 $$('.node').forEach(n=>{
   const show=()=>{const [t,d]=tr(CAPS[n.dataset.k]);$('#cap').innerHTML=`<b>${t}</b> — ${d}`};
   ['mouseenter','focus','click'].forEach(ev=>n.addEventListener(ev,show));
-  n.setAttribute('tabindex','0');
+  n.setAttribute('tabindex','0');n.setAttribute('role','button');n.setAttribute('aria-label',CAPS[n.dataset.k][0][0]);
+  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
 });
 
 /* ---------- révélations ---------- */
@@ -778,19 +842,22 @@ const acts=[
 const cmd=$('#cmd'),cin=$('#cmdIn'),cl=$('#cmdList');let items=[],si=0;
 function render(){
   const q=cin.value.toLowerCase();items=acts.filter(a=>tr(a[0]).toLowerCase().includes(q));si=Math.min(si,Math.max(items.length-1,0));
-  cl.innerHTML=items.map((a,i)=>`<li class="${i===si?'sel':''}" data-idx="${i}">${tr(a[0])}<span>${a[1]}</span></li>`).join('')||`<li>${tr(UI.noRes)}</li>`;
+  cl.innerHTML=items.map((a,i)=>`<li role="option" id="opt${i}" aria-selected="${i===si}" class="${i===si?'sel':''}" data-idx="${i}">${tr(a[0])}<span>${a[1]}</span></li>`).join('')||`<li role="option" aria-selected="false">${tr(UI.noRes)}</li>`;
+  cin.setAttribute('aria-activedescendant',items.length?'opt'+si:'');
 }
 const run=i=>{const a=items[i];if(!a)return;close();setTimeout(a[2],50)};
-function openC(){cmd.classList.add('open');cin.value='';si=0;render();cin.focus()}
-function close(){cmd.classList.remove('open')}
+let lastFocus=null;
+function openC(){lastFocus=document.activeElement;cmd.classList.add('open');cin.value='';si=0;render();cin.focus()}
+function close(){cmd.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 $('#openCmd').onclick=openC;
 cmd.addEventListener('mousedown',e=>{if(e.target===cmd)close()});
 cl.addEventListener('click',e=>{const li=e.target.closest('li[data-idx]');if(li)run(+li.dataset.idx)});
 cin.addEventListener('input',()=>{si=0;render()});
 addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd.classList.contains('open')?close():openC();return}
-  if(e.key==='Escape'&&mnav.classList.contains('open'))menu(false);
+  if(e.key==='Escape'&&mnav.classList.contains('open')){menu(false);burger.focus()}
   if(!cmd.classList.contains('open'))return;
+  if(e.key==='Tab'){e.preventDefault();return}
   if(e.key==='Escape')close();
   else if(e.key==='ArrowDown'){e.preventDefault();si=(si+1)%items.length;render()}
   else if(e.key==='ArrowUp'){e.preventDefault();si=(si-1+items.length)%items.length;render()}
