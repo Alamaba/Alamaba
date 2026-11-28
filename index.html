@@ -1,2013 +1,791 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Elaf Orbis - Gaming Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-cyan: #00ffff;
-            --primary-neon: #39ff14;
-            --primary-purple: #8b00ff;
-            --primary-orange: #ff6600;
-            --bg-dark: #0a0a0f;
-            --bg-darker: #050507;
-            --bg-card: rgba(15, 15, 25, 0.8);
-            --text-white: #ffffff;
-            --text-gray: #b0b0b0;
-            --accent-gold: #ffd700;
-        }
-
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-white);
-            overflow-x: hidden;
-            min-height: 100vh;
-            position: relative;
-        }
-
-        /* Gaming Background */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(139, 0, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 60%, rgba(57, 255, 20, 0.05) 0%, transparent 50%),
-                linear-gradient(135deg, transparent 0%, rgba(255, 102, 0, 0.03) 50%, transparent 100%);
-            z-index: -2;
-        }
-
-        /* Matrix-like grid */
-        .grid-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            z-index: -1;
-            animation: gridMove 20s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        /* Gaming HUD Status Bar */
-        .hud-status {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(15, 15, 25, 0.9));
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 0.5rem 1rem;
-            border-bottom: 2px solid var(--primary-cyan);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
-        }
-
-        .hud-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            font-family: 'Orbitron', monospace;
-            font-size: 0.9rem;
-        }
-
-        .hud-left {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .hud-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary-cyan);
-        }
-
-        .hud-bar {
-            width: 60px;
-            height: 4px;
-            background: rgba(0, 255, 255, 0.2);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .hud-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-neon));
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        /* Gaming Navigation */
-        .nav-hud {
-            position: fixed;
-            top: 60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(15, 15, 25, 0.8));
-            backdrop-filter: blur(15px);
-            border: 2px solid rgba(0, 255, 255, 0.3);
-            border-radius: 25px;
-            padding: 1rem 2rem;
-            z-index: 999;
-            box-shadow: 
-                0 0 30px rgba(0, 255, 255, 0.3),
-                inset 0 0 20px rgba(139, 0, 255, 0.1);
-        }
-
-        .nav-brand {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-neon), var(--primary-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
-            animation: textGlow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes textGlow {
-            from { filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); }
-            to { filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8)); }
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .nav-item {
-            position: relative;
-            background: rgba(0, 255, 255, 0.1);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 0.7rem 1.5rem;
-            text-decoration: none;
-            color: var(--text-white);
-            font-weight: 500;
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .nav-item:hover {
-            color: var(--primary-cyan);
-            border-color: var(--primary-cyan);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .nav-item:hover::before {
-            left: 100%;
-        }
-
-        .nav-item.active {
-            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(139, 0, 255, 0.2));
-            border-color: var(--primary-cyan);
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-        }
-
-        /* Hero Section - Gaming Interface */
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            padding-top: 120px;
-        }
-
-        .hero-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-content {
-            animation: slideInLeft 1s ease-out;
-        }
-
-        .hero-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-neon));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: var(--primary-orange);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: var(--text-gray);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(139, 0, 255, 0.1));
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 1rem;
-            text-align: center;
-            min-width: 80px;
-        }
-
-        .stat-number {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-cyan);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-gray);
-            margin-top: 0.2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn-gaming {
-            position: relative;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            color: white;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            font-family: 'Orbitron', monospace;
-        }
-
-        .btn-gaming::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .btn-gaming:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
-        }
-
-        .btn-gaming:hover::before {
-            left: 100%;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--primary-cyan);
-            color: var(--primary-cyan);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(0, 255, 255, 0.1);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
-        }
-
-        /* Gaming Profile Display */
-        .hero-profile {
-            position: relative;
-            text-align: center;
-            animation: slideInRight 1s ease-out;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .profile-container {
-            position: relative;
-            width: 500px;
-            height: 500px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .profile-frame {
-            position: relative;
-            z-index: 2;
-            padding: 8px;
-            background: 
-                linear-gradient(45deg, var(--primary-cyan), var(--primary-purple), var(--primary-neon), var(--primary-orange)),
-                linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.2) 40%, transparent 60%);
-            border-radius: 50%;
-            box-shadow: 
-                0 0 30px rgba(0, 255, 255, 0.6),
-                0 0 60px rgba(139, 0, 255, 0.4),
-                inset 0 0 20px rgba(255, 255, 255, 0.1);
-            border: 3px solid transparent;
-            background-clip: padding-box;
-            animation: profileGlow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes profileGlow {
-            0% { 
-                box-shadow: 
-                    0 0 30px rgba(0, 255, 255, 0.6),
-                    0 0 60px rgba(139, 0, 255, 0.4),
-                    inset 0 0 20px rgba(255, 255, 255, 0.1);
-                filter: brightness(1);
-            }
-            100% { 
-                box-shadow: 
-                    0 0 50px rgba(0, 255, 255, 0.8),
-                    0 0 80px rgba(139, 0, 255, 0.6),
-                    0 0 100px rgba(57, 255, 20, 0.3),
-                    inset 0 0 30px rgba(255, 255, 255, 0.2);
-                filter: brightness(1.1);
-            }
-        }
-
-        .profile-image {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--bg-dark);
-            display: block;
-            position: relative;
-            filter: contrast(1.1) saturate(1.2);
-        }
-
-        /* Ajout d'un overlay gaming sur la photo */
-        .profile-frame::before {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            right: 8px;
-            bottom: 8px;
-            border-radius: 50%;
-            background: 
-                radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 70% 70%, rgba(139, 0, 255, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 1;
-            animation: overlayPulse 4s ease-in-out infinite;
-        }
-
-        @keyframes overlayPulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
-        }
-
-        /* Hexagones gaming autour du profil */
-        .profile-frame::after {
-            content: '';
-            position: absolute;
-            top: -15px;
-            left: -15px;
-            right: -15px;
-            bottom: -15px;
-            background: 
-                conic-gradient(from 0deg, 
-                    var(--primary-cyan) 0deg 60deg, 
-                    transparent 60deg 120deg,
-                    var(--primary-purple) 120deg 180deg,
-                    transparent 180deg 240deg,
-                    var(--primary-neon) 240deg 300deg,
-                    transparent 300deg 360deg);
-            border-radius: 50%;
-            opacity: 0.4;
-            animation: hexRotate 8s linear infinite;
-            z-index: -1;
-        }
-
-        @keyframes hexRotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Suppression des effets de cercle global autour du conteneur */
-
-        .tech-orbits {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .tech-orb {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: white;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-            animation: orbit 15s linear infinite;
-            transform-origin: 0 0;
-        }
-
-        .tech-orb:nth-child(1) { animation-delay: 0s; }
-        .tech-orb:nth-child(2) { animation-delay: -3s; }
-        .tech-orb:nth-child(3) { animation-delay: -6s; }
-        .tech-orb:nth-child(4) { animation-delay: -9s; }
-        .tech-orb:nth-child(5) { animation-delay: -12s; }
-
-        @keyframes orbit {
-            from { 
-                transform: translate(-50%, -50%) rotate(0deg) translateX(180px) rotate(0deg); 
-            }
-            to { 
-                transform: translate(-50%, -50%) rotate(360deg) translateX(180px) rotate(-360deg); 
-            }
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Gaming Section Styles */
-        .section {
-            padding: 80px 0;
-            position: relative;
-        }
-
-        .section-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 2.8rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-neon));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-purple));
-            border-radius: 2px;
-        }
-
-        /* Gaming Cards */
-        .gaming-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .gaming-card {
-            background: linear-gradient(135deg, var(--bg-card), rgba(0, 255, 255, 0.05));
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .gaming-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-purple));
-        }
-
-        .gaming-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
-            border-color: var(--primary-cyan);
-        }
-
-        .card-icon {
-            font-size: 2.5rem;
-            color: var(--primary-cyan);
-            margin-bottom: 1rem;
-        }
-
-        .card-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-white);
-            margin-bottom: 1rem;
-        }
-
-        /* Skills Progress Bars */
-        .skill-item {
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-name {
-            color: var(--text-white);
-            font-weight: 500;
-        }
-
-        .skill-percentage {
-            color: var(--primary-cyan);
-            font-family: 'Orbitron', monospace;
-        }
-
-        .skill-bar {
-            height: 8px;
-            background: rgba(0, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-neon));
-            border-radius: 4px;
-            position: relative;
-            animation: fillSkill 2s ease-out;
-        }
-
-        .skill-progress::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: shimmer 2s ease-in-out infinite;
-        }
-
-        @keyframes fillSkill {
-            from { width: 0; }
-            to { width: var(--skill-width); }
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Project Cards Gaming Style */
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .project-header {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 10px,
-                rgba(255, 255, 255, 0.1) 10px,
-                rgba(255, 255, 255, 0.1) 20px
-            );
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--text-white);
-            margin-bottom: 1rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .project-tag {
-            background: rgba(0, 255, 255, 0.2);
-            color: var(--primary-cyan);
-            padding: 0.3rem 0.8rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(0, 255, 255, 0.3);
-        }
-
-        /* Contact Gaming HUD */
-        .contact-hud {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .contact-terminal {
-            background: linear-gradient(135deg, var(--bg-darker), var(--bg-card));
-            border: 2px solid var(--primary-cyan);
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
-        }
-
-        .terminal-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
-        }
-
-        .terminal-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--primary-neon);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        .terminal-title {
-            font-family: 'Orbitron', monospace;
-            color: var(--primary-cyan);
-            margin-left: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background: rgba(0, 255, 255, 0.05);
-            border-radius: 10px;
-            border-left: 3px solid var(--primary-cyan);
-        }
-
-        .contact-icon {
-            font-size: 1.5rem;
-            color: var(--primary-cyan);
-            width: 30px;
-        }
-
-        /* Gaming Form */
-        .gaming-form {
-            background: var(--bg-card);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 15px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--primary-cyan);
-            font-weight: 500;
-            font-family: 'Orbitron', monospace;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(0, 255, 255, 0.05);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 8px;
-            color: var(--text-white);
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary-cyan);
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-            background: rgba(0, 255, 255, 0.1);
-        }
-
-        /* Gaming Footer */
-        .gaming-footer {
-            background: linear-gradient(135deg, var(--bg-darker), var(--bg-card));
-            border-top: 2px solid var(--primary-cyan);
-            padding: 3rem 0 2rem;
-            position: relative;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .footer-brand {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-neon));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
-        }
-
-        .social-gaming {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-btn {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .social-btn:hover {
-            transform: translateY(-3px) scale(1.1);
-            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.4);
-        }
-
-        /* Animations */
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-100px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(100px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Particle Effects */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: var(--primary-cyan);
-            border-radius: 50%;
-            animation: float 15s linear infinite;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .nav-menu {
-                flex-direction: column;
-                gap: 0.3rem;
-            }
-
-            .contact-hud {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-stats {
-                justify-content: center;
-            }
-
-            .tech-orbits {
-                width: 300px;
-                height: 300px;
-            }
-
-            .tech-orb {
-                width: 45px;
-                height: 45px;
-                font-size: 1rem;
-            }
-
-            @keyframes orbit {
-                from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
-                to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
-            }
-        }
-
-        /* Scroll animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Elaf Orbis — Ingénieur logiciel · Full-Stack, Mobile & DBA · Djibouti</title>
+<meta name="description" content="Mohamed Elaf Orbis, ingénieur logiciel à Djibouti. Laravel, Flutter, SQL Server, MySQL, Oracle : des systèmes fiables, de l'écran à la base de données.">
+<meta name="author" content="Mohamed Elaf Orbis">
+<meta name="theme-color" content="#f2f0e9">
+<link rel="canonical" href="https://alamaba.github.io/Alamaba/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alamaba.github.io/Alamaba/">
+<meta property="og:site_name" content="Mohamed Elaf Orbis">
+<meta property="og:title" content="Mohamed Elaf Orbis — Ingénieur logiciel · Djibouti">
+<meta property="og:description" content="Des systèmes fiables, de l'écran à la base de données. Laravel, Flutter, SQL Server, IA.">
+<meta property="og:image" content="https://alamaba.github.io/Alamaba/assets/og-image.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed Elaf Orbis — Ingénieur logiciel · Djibouti">
+<meta name="twitter:description" content="Des systèmes fiables, de l'écran à la base de données.">
+<meta name="twitter:image" content="https://alamaba.github.io/Alamaba/assets/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohamed Elaf Orbis","url":"https://alamaba.github.io/Alamaba/","image":"https://alamaba.github.io/Alamaba/assets/profile.jpg","jobTitle":"Ingénieur Innovation & Intelligence Artificielle","worksFor":{"@type":"Organization","name":"CNSS Djibouti"},"address":{"@type":"PostalAddress","addressLocality":"Djibouti","addressCountry":"DJ"},"email":"mailto:mohamed.elaf.orbis@gmail.com","sameAs":["https://github.com/Alamaba","https://linkedin.com/in/mohamed-elaf-orbis-430a6b177"],"knowsAbout":["Laravel","Flutter","SQL Server","MySQL","Oracle","Intelligence artificielle"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script>
+  // thème avant le premier rendu (évite le flash)
+  (function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t})();
+</script>
+<style>
+:root{
+  --bg:#f2f0e9;
+  --bg-2:#e9e6dc;
+  --card:#faf9f5;
+  --ink:#101319;
+  --mute:#5d6470;
+  --line:rgba(16,19,25,.13);
+  --line-2:rgba(16,19,25,.07);
+  --cobalt:#2338ff;
+  --signal:#ff5a1f;
+  --ok:#0e9f55;
+  --on-cobalt:#fff;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,Consolas,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+  --pad:clamp(1.1rem,4vw,3.5rem);
+  --max:1360px;
+  --r:18px;
+}
+[data-theme=dark]{
+  --bg:#0b0d11;
+  --bg-2:#10141a;
+  --card:#12161d;
+  --ink:#eceae3;
+  --mute:#8d94a1;
+  --line:rgba(236,234,227,.14);
+  --line-2:rgba(236,234,227,.07);
+  --cobalt:#6f80ff;
+  --signal:#ff7a45;
+  --ok:#3ddc84;
+  --on-cobalt:#0b0d11;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--cobalt);color:var(--on-cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+
+/* grille de fond type plan technique */
+.bggrid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 85%)}
+main,header,footer{position:relative;z-index:1}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding:.8rem var(--pad)}
+.nav-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .5rem .45rem .6rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:600;letter-spacing:-.01em;font-size:.95rem}
+.mono-mark{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:-.02em}
+.links{display:flex;gap:.15rem}
+.links a{padding:.5rem .95rem;border-radius:999px;font-size:.9rem;color:var(--mute);transition:all .25s}
+.links a:hover{color:var(--ink);background:var(--line-2)}
+.links a.active{color:var(--ink);background:var(--line-2)}
+.tools{display:flex;align-items:center;gap:.4rem}
+.clock{font-family:var(--mono);font-size:.74rem;color:var(--mute);padding:0 .7rem;display:flex;align-items:center;gap:.5rem}
+.live{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}80%,100%{box-shadow:0 0 0 8px transparent}}
+.chipbtn{height:36px;min-width:36px;padding:0 .8rem;border-radius:999px;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--mono);font-size:.72rem;color:var(--mute);transition:all .25s}
+.chipbtn:hover{color:var(--ink);border-color:var(--ink)}
+.chipbtn kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 .35rem}
+.cta-sm{height:36px;padding:0 1.1rem;border-radius:999px;background:var(--cobalt);color:var(--on-cobalt);font-size:.88rem;font-weight:500;display:flex;align-items:center;transition:transform .25s}
+.cta-sm:hover{transform:translateY(-1px)}
+
+/* hero */
+.hero{padding:9.5rem 0 3.5rem}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-bottom:2rem}
+.pill{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .9rem .35rem .4rem;font-size:.85rem}
+.pill img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.pill .live{margin-left:.15rem}
+h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8.4vw,8.2rem);line-height:.95;letter-spacing:-.035em}
+h1.title em{font-style:italic;color:var(--cobalt)}
+h1.title .sig{position:relative;white-space:nowrap}
+h1.title .sig::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.07em;background:var(--signal);transform:scaleX(0);transform-origin:left;animation:draw 1s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes draw{to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,5vw,5rem);margin-top:3rem;align-items:start}
+.lede{font-size:1.15rem;color:var(--mute);max-width:32rem}
+.lede b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.7rem;height:50px;padding:0 1.5rem;border-radius:999px;border:1px solid var(--ink);font-weight:500;font-size:.95rem;background:transparent;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-cobalt)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn i{transition:transform .3s}
+.btn:hover i{transform:translateX(3px)}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem 2.5rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.meta b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;letter-spacing:-.03em}
+.meta b sup{font-size:.5em;color:var(--signal);margin-left:1px}
+
+/* schéma d'architecture */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
+.fig-head,.fig-foot{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;gap:1rem}
+.fig-head{border-bottom:1px solid var(--line)}
+.fig-foot{border-top:1px solid var(--line);min-height:3.4rem}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:.92rem;color:var(--mute);transition:opacity .2s}
+.fig .cap b{color:var(--ink);font-weight:500}
+.fig .dots{display:flex;gap:6px}
+.fig .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.node rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.2;transition:all .3s}
+.node text{fill:var(--ink);font-family:var(--sans);font-size:15px;font-weight:600}
+.node .sub{fill:var(--mute);font-family:var(--mono);font-size:10.5px;font-weight:400}
+.node{cursor:pointer}
+.node:hover rect,.node.on rect{fill:var(--cobalt);stroke:var(--cobalt)}
+.node:hover text,.node.on text{fill:var(--on-cobalt)}
+.node:hover .sub,.node.on .sub{fill:var(--on-cobalt);opacity:.8}
+.wire{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.35}
+.wire.dash{stroke-dasharray:4 5}
+.pkt{fill:var(--signal)}
+.pkt-glow{fill:var(--signal);opacity:.25}
+.tick{stroke:var(--line);stroke-width:1}
+
+/* sections */
+.section{padding:clamp(4rem,9vw,8rem) 0 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:1rem 2.5rem;align-items:end;margin-bottom:2.6rem}
+.sec-head .no{font-family:var(--mono);font-size:.78rem;color:var(--signal);padding-bottom:.9rem}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.8rem);line-height:1;letter-spacing:-.03em}
+.sec-head h2 em{color:var(--cobalt)}
+.sec-line{height:1px;background:var(--line);margin-bottom:2.2rem}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;position:relative;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cell:hover{border-color:var(--ink)}
+.cell h3{font-size:.72rem;font-family:var(--mono);font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:1.1rem;display:flex;align-items:center;gap:.6rem}
+.cell h3 i{color:var(--signal)}
+.c-bio{grid-column:span 7;grid-row:span 2}
+.c-bio p.big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.12;letter-spacing:-.02em}
+.c-bio p.big em{color:var(--cobalt)}
+.now{margin-top:auto;padding-top:1.6rem}.now>div{display:flex;align-items:center;gap:.9rem;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;background:var(--bg)}.now small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.now b{font-weight:500}
+.c-bio{display:flex;flex-direction:column}
+.c-bio p.sm{color:var(--mute);margin-top:1.4rem;max-width:38rem}
+.c-photo{grid-column:span 5;padding:0;min-height:320px;background:var(--bg-2)}
+.c-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.c-photo:hover img{transform:scale(1.05)}
+.c-photo .tag{position:absolute;left:1rem;bottom:1rem;right:1rem;display:flex;justify-content:space-between;gap:1rem;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;font-size:.85rem}
+.c-lang{grid-column:span 5}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font-family:var(--mono);font-size:.76rem;padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;transition:all .25s}
+.chip:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.c-path{grid-column:span 8}
+.tl{list-style:none;position:relative;padding-left:1.4rem}
+.tl::before{content:'';position:absolute;left:4px;top:.5rem;bottom:.5rem;width:1px;background:var(--line)}
+.tl li{position:relative;padding:.55rem 0}
+.tl li::before{content:'';position:absolute;left:-1.4rem;top:1.05rem;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.tl li:first-child::before{background:var(--signal);border-color:var(--signal)}
+.tl b{font-weight:500}
+.tl em{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--signal);margin-bottom:.1rem}
+.tl span{display:block;color:var(--mute);font-size:.9rem}
+.c-loc{grid-column:span 4}
+.c-loc .big{font-family:var(--serif);font-size:2.4rem;line-height:1;letter-spacing:-.02em}
+.c-loc .coords{font-family:var(--mono);font-size:.76rem;color:var(--mute);margin-top:.6rem}
+.radar{position:absolute;right:-50px;bottom:-50px;width:190px;height:190px;border-radius:50%;border:1px solid var(--line);opacity:.9}
+.radar::before,.radar::after{content:'';position:absolute;border-radius:50%;border:1px solid var(--line);inset:30px}
+.radar::after{inset:60px}
+.radar i{position:absolute;left:50%;top:50%;width:50%;height:1px;background:linear-gradient(90deg,var(--signal),transparent);transform-origin:left;animation:sweep 5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+
+/* compétences */
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.mcol{padding:1.8rem 1.8rem 2rem}
+.mcol+.mcol{border-left:1px solid var(--line)}
+.mcol header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.mcol h3{font-family:var(--serif);font-weight:400;font-size:2rem;letter-spacing:-.02em;line-height:1}
+.sk{margin-bottom:1.7rem}
+.sk:last-child{margin-bottom:0}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem;font-size:.95rem}
+.sk-top span:last-child{font-family:var(--mono);font-size:.75rem;color:var(--mute)}
+.scale{position:relative;height:18px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%);border-bottom:1px solid var(--ink)}
+.scale::after{content:'';position:absolute;inset:0 0 0 0;background:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 2%);opacity:.7;pointer-events:none}
+.scale .fill{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--cobalt);transition:width 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.scale .mark{position:absolute;bottom:-5px;width:9px;height:9px;border-radius:50%;background:var(--signal);transform:translateX(-50%) scale(0);left:var(--v);transition:transform .5s .9s}
+.in .scale .fill{width:var(--v)}
+.in .scale .mark{transform:translateX(-50%) scale(1)}
+
+/* projets */
+.work{display:grid;grid-template-columns:1fr 1.05fr;gap:1.2rem;align-items:start}
+.plist{list-style:none;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist button{width:100%;display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:center;text-align:left;background:none;border:0;padding:1.35rem .3rem;transition:padding .35s cubic-bezier(.2,.8,.2,1),color .3s;color:var(--mute)}
+.plist button:hover{color:var(--ink);padding-left:.8rem}
+.plist button .n{font-family:var(--mono);font-size:.75rem}
+.plist button .t{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.02em;line-height:1}
+.plist button .a{opacity:0;transform:translateX(-8px);transition:all .3s;color:var(--signal)}
+.plist button[aria-selected=true]{color:var(--ink);padding-left:.8rem}
+.plist button[aria-selected=true] .t{color:var(--cobalt)}
+.plist button[aria-selected=true] .a{opacity:1;transform:none}
+.panel{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
+.panel-body{padding:1.6rem 1.4rem 1.5rem;animation:fadeup .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:2.4rem;letter-spacing:-.025em;line-height:1;margin-bottom:.9rem}
+.panel p{color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.6rem 0 1.3rem}
+.flow span{font-family:var(--mono);font-size:.76rem;padding:.4rem .75rem;border:1px solid var(--ink);border-radius:8px;background:var(--bg)}
+.flow i{font-size:.7rem;color:var(--signal)}
+.panel .chips{margin-top:.2rem}
+.pnav{display:flex;gap:.4rem}
+
+/* contact */
+.cta-block{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(1.6rem,5vw,4.5rem);position:relative;overflow:hidden;margin-top:clamp(4rem,9vw,8rem)}
+.cta-block .label{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.cta-block::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--cobalt),transparent 65%);opacity:.55;filter:blur(20px)}
+.cta-block h2{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,7.5rem);line-height:.95;letter-spacing:-.04em;margin:1rem 0 0}
+.cta-block h2 em{color:var(--signal)}
+.cgrid{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);margin-top:3.2rem}
+.copy{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 1.3rem;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;background:transparent;color:var(--bg);font-family:var(--mono);font-size:.95rem;transition:all .3s}
+.copy:hover{background:var(--bg);color:var(--ink)}
+.cl{list-style:none;margin-top:1.5rem}
+.cl li{display:flex;gap:1rem;padding:.95rem 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 16%,transparent)}
+.cl i{width:1.2rem;text-align:center;color:var(--signal);margin-top:.25rem}
+.cl small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.cl a:hover{color:var(--signal)}
+.dark-form{display:grid;gap:1.4rem}
+.fld label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:.2rem}
+.fld input,.fld textarea{width:100%;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);color:var(--bg);font:inherit;font-size:1.1rem;padding:.55rem 0;outline:none;transition:border-color .3s;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--signal)}
+.btn.light{border-color:var(--bg);color:var(--bg);justify-self:start}
+.btn.light:hover{background:var(--bg);color:var(--ink)}
+.btn.sig{background:var(--signal);border-color:var(--signal);color:#101319;justify-self:start}
+.btn.sig:hover{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+
+footer{padding:2.5rem 0 3rem}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1.6rem;font-family:var(--mono);font-size:.74rem;color:var(--mute)}
+.socials{display:flex;gap:.5rem}
+.socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:all .3s}
+.socials a:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+
+/* menu mobile */
+.burger{display:none}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--bg);padding:6.2rem var(--pad) 2rem;display:flex;flex-direction:column;gap:.2rem;transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.mnav.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mnav a{font-family:var(--serif);font-size:clamp(2.4rem,11vw,4rem);letter-spacing:-.03em;line-height:1.15;padding:.3rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.mnav a small{font-family:var(--mono);font-size:.7rem;color:var(--signal);letter-spacing:.05em}
+@media(max-width:1000px){.burger{display:flex}}
+@media(max-width:560px){.cta-sm{display:none}.brand span:last-child{display:none}h1.title{font-size:clamp(2.5rem,13vw,3.4rem)}h1.title .sig{white-space:normal}.hero{padding-top:7.5rem}.btns .btn{height:46px;padding:0 1.2rem}.nav-in{padding-right:.4rem}}
+.hero-grid>*,.bento>*,.work>*,.cgrid>*{min-width:0}
+
+/* langue */
+.lang{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+
+/* filtres projets */
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+.filters button{height:34px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--mute);transition:all .25s;display:flex;align-items:center;gap:.45rem}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button em{font-style:normal;opacity:.55}
+.plist li{animation:fadeup .45s both}
+.plink{margin-top:1.4rem;display:inline-flex}
+
+/* niveaux de compétence */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.seg i{height:8px;border-radius:2px;background:var(--line);transition:background .4s;transition-delay:calc(var(--i)*.12s)}
+.in .seg i.on{background:var(--cobalt)}
+.in .mcol:nth-child(2) .seg i.on{background:var(--ink)}
+.in .mcol:nth-child(3) .seg i.on{background:var(--signal)}
+.sk .lv{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* contact */
+.sent-note{font-family:var(--mono);font-size:.74rem;opacity:.65;min-height:1.2em}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.wa{margin-top:1rem;display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.8rem;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:999px;padding:.55rem 1.1rem;transition:all .3s}
+.wa:hover{background:#25d366;border-color:#25d366;color:#101319}
+
+/* palette de commandes */
+.cmd{position:fixed;inset:0;z-index:300;display:none;align-items:flex-start;justify-content:center;padding:14vh 1rem 1rem;background:rgba(10,12,16,.45);backdrop-filter:blur(6px)}
+.cmd.open{display:flex}
+.cmd-box{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.5);animation:fadeup .3s}
+.cmd-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:1.1rem 1.3rem;font:inherit;font-size:1.05rem;color:var(--ink);outline:none}
+.cmd-list{list-style:none;max-height:340px;overflow:auto;padding:.4rem}
+.cmd-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .9rem;border-radius:10px;cursor:pointer;font-size:.95rem}
+.cmd-list li span{font-family:var(--mono);font-size:.7rem;color:var(--mute)}
+.cmd-list li.sel{background:var(--cobalt);color:var(--on-cobalt)}
+.cmd-list li.sel span{color:var(--on-cobalt);opacity:.75}
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,250%);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:.8rem 1.3rem;border-radius:999px;font-family:var(--mono);font-size:.78rem;z-index:400;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .links,.clock{display:none}
+  .hero-grid,.work,.cgrid{grid-template-columns:1fr}
+  .panel{position:static}
+  .c-bio,.c-photo,.c-lang,.c-path,.c-loc{grid-column:span 12}
+  .c-photo{min-height:300px}
+  .matrix{grid-template-columns:1fr}
+  .mcol+.mcol{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+  .chipbtn kbd,.chipbtn .t{display:none}
+  .meta{grid-template-columns:repeat(3,auto);gap:1rem 1.4rem}
+  .meta b{font-size:2rem}
+  .plist button .t{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-    <!-- Particles Background -->
-    <div class="particles" id="particles"></div>
-    
-    <!-- Grid Overlay -->
-    <div class="grid-overlay"></div>
+<div class="bggrid"></div>
 
-    <!-- Gaming HUD Status Bar -->
-    <div class="hud-status">
-        <div class="hud-content">
-            <div class="hud-left">
-                <div class="hud-item">
-                    <img src="https://lh3.googleusercontent.com/a/ACg8ocLdkErPOdgqrpin6aBAmZUnv-ENK76BQIHV-OBS0aUuLDRd_Jrb=s192-c-mo" 
-                         alt="MEO_DEV" 
-                         style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--primary-cyan); margin-right: 0.5rem;">
-                    <span>PLAYER: MEO_DEV</span>
-                </div>
-                <div class="hud-item">
-                    <i class="fas fa-clock"></i>
-                    <span id="game-time">16:27</span>
-                </div>
-                <div class="hud-item">
-                    <span>XP:</span>
-                    <div class="hud-bar">
-                        <div class="hud-fill" style="width: 85%"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="hud-item">
-                <i class="fas fa-wifi"></i>
-                <span>ONLINE</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Gaming Navigation HUD -->
-    <nav class="nav-hud">
-        <div class="nav-brand">MEO.DEV</div>
-        <div class="nav-menu">
-            <a href="#home" class="nav-item active">ACCUEIL</a>
-            <a href="#about" class="nav-item">PROFIL</a>
-            <a href="#skills" class="nav-item">COMPÉTENCES</a>
-            <a href="#projects" class="nav-item">PROJETS</a>
-            <a href="#contact" class="nav-item">CONTACT</a>
-        </div>
+<header class="nav">
+  <div class="nav-in">
+    <a href="#home" class="brand"><span class="mono-mark">MEO</span><span>Mohamed Elaf Orbis</span></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#about" data-i="n_about">Profil</a><a href="#skills" data-i="n_skills">Compétences</a><a href="#projects" data-i="n_projects">Projets</a><a href="#contact" data-i="n_contact">Contact</a>
     </nav>
+    <div class="tools">
+      <div class="clock"><span class="live"></span><span id="clock">--:--</span><span>DJI</span></div>
+      <button class="chipbtn" id="openCmd" aria-label="Rechercher"><i class="fas fa-magnifying-glass"></i><span class="t" data-i="n_search">Rechercher</span><kbd>Ctrl K</kbd></button>
+      <button class="chipbtn lang" id="lang" aria-label="Changer de langue / Change language">EN</button>
+      <button class="chipbtn" id="theme" aria-label="Changer de thème"><i class="fas fa-circle-half-stroke"></i></button>
+      <a class="cta-sm" href="#contact" data-i="n_cta">Me contacter</a>
+      <button class="chipbtn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">MOHAMED ELAF ORBIS</h1>
-                <h2 class="hero-subtitle">DÉVELOPPEUR FULL-STACK • DBA • MOBILE DEV</h2>
-                <p class="hero-description">
-                    Maître des technologies modernes avec expertise en développement web/mobile 
-                    et administration de bases de données. Créateur d'applications innovantes 
-                    qui transforment les idées en solutions digitales performantes.
-                </p>
-                
-                <div class="hero-stats">
-                    <div class="stat-box">
-                        <span class="stat-number">3+</span>
-                        <span class="stat-label">ANNÉES EXP</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label">PROJETS</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-number">95%</span>
-                        <span class="stat-label">SUCCESS RATE</span>
-                    </div>
-                </div>
+<nav class="mnav" id="mnav" aria-label="Menu mobile">
+  <a href="#about"><span data-i="n_about">Profil</span><small>01</small></a>
+  <a href="#skills"><span data-i="n_skills">Compétences</span><small>02</small></a>
+  <a href="#projects"><span data-i="n_projects">Projets</span><small>03</small></a>
+  <a href="#contact"><span data-i="n_contact">Contact</span><small>04</small></a>
+</nav>
 
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn-gaming">
-                        <i class="fas fa-rocket"></i>
-                        LANCER MISSION
-                    </a>
-                    <a href="#projects" class="btn-gaming btn-secondary">
-                        <i class="fas fa-eye"></i>
-                        EXPLORER PROJETS
-                    </a>
-                </div>
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="pill"><img src="assets/profile.jpg" alt="" width="26" height="26"><span>Mohamed Elaf Orbis</span><span class="live"></span></span>
+      <span class="label" data-i="h_tag">Ingénieur logiciel · Full-Stack · Mobile · DBA — Djibouti</span>
+    </div>
+    <h1 class="title" data-i="h_title">Des systèmes <em>fiables</em>,<br>de l'écran à la <span class="sig">base de données</span>.</h1>
 
-                <div class="social-gaming">
-                    <a href="https://linkedin.com/in/mohamed-elaf-orbis-430a6b177" target="_blank" class="social-btn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/Alamaba" target="_blank" class="social-btn">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="mailto:mohamed.elaf@djib.dev" class="social-btn">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="http://www.djibdev.com" target="_blank" class="social-btn">
-                        <i class="fas fa-globe"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-profile">
-                <div class="profile-container">
-                    <div class="profile-frame">
-                        <img src="https://lh3.googleusercontent.com/a/ACg8ocLdkErPOdgqrpin6aBAmZUnv-ENK76BQIHV-OBS0aUuLDRd_Jrb=s192-c-mo" 
-                             alt="Mohamed Elaf Orbis" class="profile-image">
-                    </div>
-                    <div class="tech-orbits">
-                        <div class="tech-orb">
-                            <i class="fab fa-flutter"></i>
-                            <span>Flutter</span>
-                        </div>
-                        <div class="tech-orb">
-                            <i class="fab fa-php"></i>
-                        </div>
-                        <div class="tech-orb">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="tech-orb">
-                            <i class="fab fa-laravel"></i>
-                        </div>
-                        <div class="tech-orb">
-                            <i class="fab fa-js-square"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="hero-grid">
+      <div>
+        <p class="lede" data-i="h_lede">Je conçois et livre des applications <b>web et mobiles</b> et j'administre les <b>bases de données</b> qui les font tourner. Des services numériques pensés pour les citoyens, les administrations et les équipes qui les opèrent.</p>
+        <div class="btns">
+          <a href="#projects" class="btn primary"><span data-i="h_b1">Voir les projets</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn"><span data-i="h_b2">Démarrer une conversation</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="assets/CV-Mohamed-Elaf-Orbis-FR.pdf" class="btn" id="cvBtn" download><i class="fas fa-download" style="order:-1"></i><span data-i="h_cv">Télécharger mon CV</span></a>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title fade-in">PROFIL JOUEUR</h2>
-            <div class="gaming-grid fade-in">
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-user-astronaut"></i>
-                    </div>
-                    <h3 class="card-title">IDENTITÉ</h3>
-                    <p style="color: var(--text-gray); line-height: 1.6;">
-                        Diplômé en Génie Logiciel (Bac +5) de l'Institut Africain de Djibouti. 
-                        Développeur Senior chez DJIB-DATA-AI-CONSULTING et DBA à la CNSS. 
-                        Spécialiste en solutions digitales innovantes.
-                    </p>
-                    <div style="margin-top: 1rem;">
-                        <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.5rem;">Français</span>
-                        <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem; margin-right: 0.5rem;">Arabe</span>
-                        <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem;">Anglais</span>
-                    </div>
-                </div>
-
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3 class="card-title">ACHIEVEMENTS</h3>
-                    <div style="color: var(--text-gray);">
-                        <div style="margin-bottom: 1rem;">
-                            <div style="color: var(--primary-neon); font-weight: 600;">🏆 Elite Developer Status</div>
-                            <div style="font-size: 0.9rem;">3+ années d'expérience professionnelle</div>
-                        </div>
-                        <div style="margin-bottom: 1rem;">
-                            <div style="color: var(--primary-neon); font-weight: 600;">🎯 Project Master</div>
-                            <div style="font-size: 0.9rem;">10+ projets majeurs complétés</div>
-                        </div>
-                        <div>
-                            <div style="color: var(--primary-neon); font-weight: 600;">⚡ Innovation Pioneer</div>
-                            <div style="font-size: 0.9rem;">Solutions digitales avant-gardistes</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-map-marked-alt"></i>
-                    </div>
-                    <h3 class="card-title">LOCALISATION</h3>
-                    <p style="color: var(--text-gray); line-height: 1.6;">
-                        Basé à Djibouti, République de Djibouti. 
-                        Hub technologique stratégique entre l'Afrique et le Moyen-Orient. 
-                        Disponible pour collaborations locales et internationales.
-                    </p>
-                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(0, 255, 255, 0.1); border-radius: 8px; border-left: 3px solid var(--primary-cyan);">
-                        <div style="color: var(--primary-cyan); font-weight: 600;">STATUS: DISPONIBLE</div>
-                        <div style="font-size: 0.9rem; color: var(--text-gray);">Prêt pour nouveaux défis</div>
-                    </div>
-                </div>
-            </div>
+        <div class="meta">
+          <div><b>5<sup>+</sup></b><span class="label" data-i="m1">Années d'exp.</span></div>
+          <div><b>10<sup>+</sup></b><span class="label" data-i="m2">Projets livrés</span></div>
+          <div><b>3</b><span class="label" data-i="m3">Langues</span></div>
         </div>
-    </section>
+      </div>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title fade-in">ARSENAL TECHNOLOGIQUE</h2>
-            <div class="gaming-grid fade-in">
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3 class="card-title">DÉVELOPPEMENT MOBILE</h3>
-                    
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Flutter & Dart</span>
-                            <span class="skill-percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 90%; width: 90%;"></div>
-                        </div>
-                    </div>
+      <figure class="fig rv" aria-label="Schéma d'architecture interactif">
+        <div class="fig-head"><span class="label" data-i="fig_head">FIG. 01 — Architecture type</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <svg viewBox="0 0 640 350" role="img" aria-label="Clients Flutter et Web vers une API Laravel, puis SQL Server, MySQL et Oracle">
+          <defs>
+            <path id="p1" d="M150,180 H260"/>
+            <path id="p2" d="M380,180 C432,180 440,90 490,90"/>
+            <path id="p3" d="M380,180 H490"/>
+            <path id="p4" d="M380,180 C432,180 440,270 490,270"/>
+            <path id="p5" d="M320,272 V230"/>
+          </defs>
+          <g>
+            <use href="#p1" class="wire"/><use href="#p2" class="wire"/><use href="#p3" class="wire"/><use href="#p4" class="wire"/><use href="#p5" class="wire dash"/>
+          </g>
+          <g id="pkts"></g>
+          <g class="node" data-k="client"><rect x="30" y="130" width="120" height="100" rx="12"/><text x="90" y="176" text-anchor="middle">Clients</text><text class="sub" x="90" y="198" text-anchor="middle">Flutter · Web</text></g>
+          <g class="node" data-k="api"><rect x="260" y="130" width="120" height="100" rx="12"/><text x="320" y="176" text-anchor="middle">API REST</text><text class="sub" x="320" y="198" text-anchor="middle">Laravel · PHP</text></g>
+          <g class="node" data-k="mssql"><rect x="490" y="60" width="120" height="60" rx="12"/><text x="550" y="86" text-anchor="middle">SQL Server</text><text class="sub" x="550" y="104" text-anchor="middle">SSIS · T-SQL</text></g>
+          <g class="node" data-k="mysql"><rect x="490" y="150" width="120" height="60" rx="12"/><text x="550" y="176" text-anchor="middle">MySQL</text><text class="sub" x="550" y="194" text-anchor="middle">InnoDB</text></g>
+          <g class="node" data-k="oracle"><rect x="490" y="240" width="120" height="60" rx="12"/><text x="550" y="266" text-anchor="middle">Oracle</text><text class="sub" x="550" y="284" text-anchor="middle">PL/SQL</text></g>
+          <g class="node" data-k="cicd"><rect x="260" y="272" width="120" height="50" rx="12"/><text x="320" y="302" text-anchor="middle">CI / CD</text></g>
+        </svg>
+        <div class="fig-foot"><span class="cap" id="cap"></span><span class="label">Mohamed E. O.</span></div>
+      </figure>
+    </div>
+  </div>
+</section>
 
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Android Development</span>
-                            <span class="skill-percentage">85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 85%; width: 85%;"></div>
-                        </div>
-                    </div>
+<!-- PROFIL -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">01</span><h2 data-i="s1">Le <em>profil</em></h2></div>
+    <div class="bento">
+      <article class="cell c-bio rv">
+        <h3><i class="fas fa-user"></i><span data-i="a_h">À propos</span></h3>
+        <p class="big" data-i="a_big">Diplômé en <em>Génie Logiciel</em> (Bac +5), je relie le code, les données et les besoins réels des utilisateurs.</p>
+        <p class="sm" data-i="a_sm">Ingénieur Innovation &amp; Intelligence Artificielle à la CNSS, après y avoir été administrateur de bases de données et développeur mobile &amp; web, et consultant développeur pour DJIB-DATA-AI-CONSULTING, je travaille sur des solutions digitales de bout en bout : de l'API et du schéma de base de données jusqu'à l'application mobile entre les mains de l'utilisateur. Disponible pour des collaborations locales et internationales.</p>
+        <div class="now"><div><span class="live"></span><div><small data-i="now_l">En ce moment</small><b data-i="now_t">Ingénieur Innovation &amp; IA · CNSS Djibouti</b></div></div></div>
+      </article>
+      <article class="cell c-photo rv">
+        <img src="assets/profile.jpg" alt="Portrait de Mohamed Elaf Orbis" width="800" height="800" loading="lazy">
+        <div class="tag"><span>Mohamed Elaf Orbis</span><span class="mono" style="color:var(--ok)" data-i="avail">● Disponible</span></div>
+      </article>
+      <article class="cell c-lang rv">
+        <h3><i class="fas fa-language"></i><span data-i="lg_h">Langues</span></h3>
+        <div class="chips" data-i="lgs"><span class="chip">Français</span><span class="chip">Arabe</span><span class="chip">Anglais</span></div>
+        <h3 style="margin-top:1.6rem"><i class="fas fa-layer-group"></i><span data-i="dm_h">Domaines</span></h3>
+        <div class="chips" data-i="dms"><span class="chip">API REST</span><span class="chip">MVC</span><span class="chip">Sécurité</span><span class="chip">CI/CD</span><span class="chip">Optimisation SQL</span><span class="chip">Sage X3</span><span class="chip">AX365</span></div>
+      </article>
+      <article class="cell c-path rv">
+        <h3><i class="fas fa-route"></i><span data-i="pa_h">Parcours</span></h3>
+        <ul class="tl">
+          <li data-i="tl1"><em>2026 — Aujourd'hui</em><b>Ingénieur Innovation &amp; Intelligence Artificielle</b><span>CNSS Djibouti</span></li>
+          <li data-i="tl2"><em>2021 — 2026</em><b>Administrateur de bases de données · Développeur mobile &amp; web</b><span>CNSS Djibouti</span></li>
+          <li data-i="tl3"><em>2023 — 2025</em><b>Consultant développeur</b><span>DJIB-DATA-AI-CONSULTING</span></li>
+          <li data-i="tl4"><b>Génie Logiciel · Bac +5</b><span>Institut Africain de Djibouti</span></li>
+          <li data-i="tl5"><b>Formation : Administration Sage X3 &amp; AX365</b><span>Formation complémentaire</span></li>
+        </ul>
+      </article>
+      <article class="cell c-loc rv">
+        <h3><i class="fas fa-location-dot"></i><span data-i="ba_h">Base</span></h3>
+        <div class="big">Djibouti</div>
+        <div class="coords" data-i="loc_sub">11.5880° N · 43.1450° E<br>UTC+3 · Hub Afrique ↔ Moyen-Orient</div>
+        <div class="radar"><i></i></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Cross-Platform</span>
-                            <span class="skill-percentage">88%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 88%; width: 88%;"></div>
-                        </div>
-                    </div>
-                </div>
+<!-- COMPÉTENCES -->
+<section id="skills" class="section">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">02</span><h2 data-i="s2">La <em>boîte à outils</em></h2></div>
+    <div class="matrix rv" id="matrix">
+      <article class="mcol"><header><h3>Mobile</h3><span class="label" data-i="tools">03 outils</span></header>
+        <div class="sk" data-l="3"><div class="sk-top"><span>Flutter &amp; Dart</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="3"><div class="sk-top"><span>Android</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="3"><div class="sk-top"><span>Cross-platform</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+      </article>
+      <article class="mcol"><header><h3>Web</h3><span class="label" data-i="tools">03 outils</span></header>
+        <div class="sk" data-l="4"><div class="sk-top"><span>PHP &amp; Laravel</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="3"><div class="sk-top"><span>JavaScript &amp; jQuery</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="4"><div class="sk-top"><span>HTML5 &amp; CSS3</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+      </article>
+      <article class="mcol"><header><h3 data-i="data_h">Données</h3><span class="label" data-i="tools">03 outils</span></header>
+        <div class="sk" data-l="3"><div class="sk-top"><span>SQL Server</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="4"><div class="sk-top"><span>MySQL</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sk" data-l="2"><div class="sk-top"><span>Oracle</span><span class="lv"></span></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="card-title">DÉVELOPPEMENT WEB</h3>
-                    
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">PHP & Laravel</span>
-                            <span class="skill-percentage">95%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 95%; width: 95%;"></div>
-                        </div>
-                    </div>
+<!-- PROJETS -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="no">03</span><h2 data-i="s3">Études de <em>cas</em></h2></div>
+    <div class="work rv">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+        <ul class="plist" id="plist" aria-label="Projets"></ul>
+      </div>
+      <aside class="panel" aria-live="polite">
+        <div class="panel-head"><span class="label" id="pmeta"></span>
+          <div class="pnav"><button class="chipbtn" id="prev" aria-label="Projet précédent"><i class="fas fa-arrow-up"></i></button><button class="chipbtn" id="next" aria-label="Projet suivant"><i class="fas fa-arrow-down"></i></button></div></div>
+        <div class="panel-body" id="pbody"></div>
+      </aside>
+    </div>
+  </div>
+</section>
 
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">JavaScript & jQuery</span>
-                            <span class="skill-percentage">88%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 88%; width: 88%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">HTML5 & CSS3</span>
-                            <span class="skill-percentage">92%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 92%; width: 92%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gaming-card">
-                    <div class="card-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3 class="card-title">BASES DE DONNÉES</h3>
-                    
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">SQL Server</span>
-                            <span class="skill-percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 90%; width: 90%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">MySQL</span>
-                            <span class="skill-percentage">92%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 92%; width: 92%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Oracle</span>
-                            <span class="skill-percentage">78%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="--skill-width: 78%; width: 78%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-block rv">
+      <span class="label" data-i="ct_label">04 — Contact</span>
+      <h2 data-i="ct_h">Un projet ?<br><em>Construisons-le.</em></h2>
+      <div class="cgrid">
+        <div>
+          <button class="copy" id="copyMail" type="button"><span>mohamed.elaf.orbis@gmail.com</span><i class="far fa-copy"></i></button>
+          <ul class="cl">
+            <li><i class="fas fa-phone"></i><div><small data-i="ph">Téléphone</small><a href="tel:+25377312680">+253 77 31 26 80</a></div></li>
+            <li><i class="fas fa-location-dot"></i><div><small data-i="lo">Localisation</small><span data-i="lo_v">Djibouti, République de Djibouti</span></div></li>
+            <li><i class="fas fa-globe"></i><div><small>Web</small><a href="http://www.djibdev.com" target="_blank" rel="noopener">www.djibdev.com</a></div></li>
+          </ul>
+          <a class="wa" href="https://wa.me/25377312680" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span data-i="wa">Écrire sur WhatsApp</span></a>
         </div>
-    </section>
+        <form class="dark-form" id="form" novalidate>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fld"><label for="f1" data-i="f_name">Nom</label><input id="f1" name="name" required autocomplete="name"></div>
+          <div class="fld"><label for="f2">Email</label><input id="f2" type="email" name="email" required autocomplete="email"></div>
+          <div class="fld"><label for="f3" data-i="f_sub">Sujet</label><input id="f3" name="subject" required></div>
+          <div class="fld"><label for="f4">Message</label><textarea id="f4" name="message" rows="3" required></textarea></div>
+          <button class="btn sig" type="submit" id="send"><span data-i="f_send">Envoyer le message</span> <i class="fas fa-paper-plane"></i></button>
+          <div class="sent-note" id="note" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title fade-in">MISSIONS ACCOMPLIES</h2>
-            <div class="gaming-grid fade-in">
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-file-invoice"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">e-SIF</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Système d'Information Financière électronique révolutionnaire pour la gestion 
-                            des finances publiques avec interface web ultra-moderne et sécurisée.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">PHP</span>
-                            <span class="project-tag">Laravel</span>
-                            <span class="project-tag">MySQL</span>
-                            <span class="project-tag">Security</span>
-                        </div>
-                    </div>
-                </div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span data-i="f_copy">© 2026 Mohamed Elaf Orbis — Conçu et codé à Djibouti</span>
+      <div class="socials">
+        <a href="https://linkedin.com/in/mohamed-elaf-orbis-430a6b177" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Alamaba" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:mohamed.elaf.orbis@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="http://www.djibdev.com" target="_blank" rel="noopener" aria-label="Site web"><i class="fas fa-globe"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">e-Vignette Mobile</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Application mobile next-gen pour l'achat et la gestion des vignettes 
-                            automobiles avec système de paiement intégré et authentification biométrique.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">Flutter</span>
-                            <span class="project-tag">Dart</span>
-                            <span class="project-tag">API REST</span>
-                            <span class="project-tag">Payment</span>
-                        </div>
-                    </div>
-                </div>
+<div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Palette de commandes">
+  <div class="cmd-box"><input id="cmdIn" autocomplete="off"><ul class="cmd-list" id="cmdList"></ul></div>
+</div>
+<div class="toast" id="toast"></div>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-stamp"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">e-Timbre Fiscal</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Solution mobile haute sécurité pour l'achat et la validation des timbres 
-                            fiscaux électroniques avec cryptage avancé et blockchain intégrée.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">Flutter</span>
-                            <span class="project-tag">Blockchain</span>
-                            <span class="project-tag">Encryption</span>
-                            <span class="project-tag">Security</span>
-                        </div>
-                    </div>
-                </div>
+<script>
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+let LANG = localStorage.getItem('lang') || ((navigator.language||'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+const pick = s => s.includes('|') ? s.split('|')[LANG==='fr'?0:1] : s;       // "fr|en"
+const tr = ([fr,en]) => LANG==='fr' ? fr : en;
+const toast = m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)};
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-calculator"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">e-TVA Mobile</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Application mobile intelligente pour la déclaration automatisée de la TVA 
-                            avec IA intégrée et tableau de bord analytique temps réel.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">Flutter</span>
-                            <span class="project-tag">AI/ML</span>
-                            <span class="project-tag">Analytics</span>
-                            <span class="project-tag">Dashboard</span>
-                        </div>
-                    </div>
-                </div>
+/* ---------- textes statiques EN (le FR est lu dans le HTML) ---------- */
+const EN={
+ n_about:'Profile',n_skills:'Skills',n_projects:'Projects',n_contact:'Contact',n_cta:'Get in touch',n_search:'Search',
+ h_tag:'Software engineer · Full-Stack · Mobile · DBA — Djibouti',
+ h_title:'<em>Reliable</em> systems,<br>from the screen to the <span class="sig">database</span>.',
+ h_lede:'I design and ship <b>web and mobile</b> applications and run the <b>databases</b> behind them. Digital services built for citizens, administrations and the teams who operate them.',
+ h_b1:'See the projects',h_b2:'Start a conversation',h_cv:'Download my CV',
+ m1:'Years of exp.',m2:'Projects delivered',m3:'Languages',
+ fig_head:'FIG. 01 — Reference architecture',
+ s1:'The <em>profile</em>',a_h:'About',
+ a_big:'With a 5-year degree in <em>Software Engineering</em>, I connect code, data and the real needs of users.',
+ a_sm:'Innovation &amp; Artificial Intelligence Engineer at CNSS, after serving there as database administrator and mobile &amp; web developer, and as a developer consultant for DJIB-DATA-AI-CONSULTING, I work on end-to-end digital solutions: from the API and database schema to the mobile app in the user\'s hands. Available for local and international collaborations.',
+ now_l:'Right now',now_t:'Innovation &amp; AI Engineer · CNSS Djibouti',avail:'● Available',lg_h:'Languages',
+ lgs:'<span class="chip">French</span><span class="chip">Arabic</span><span class="chip">English</span>',
+ dm_h:'Domains',dms:'<span class="chip">REST API</span><span class="chip">MVC</span><span class="chip">Security</span><span class="chip">CI/CD</span><span class="chip">SQL optimization</span><span class="chip">Sage X3</span><span class="chip">AX365</span>',
+ pa_h:'Career',
+ tl1:'<em>2026 — Present</em><b>Innovation &amp; Artificial Intelligence Engineer</b><span>CNSS Djibouti</span>',
+ tl2:'<em>2021 — 2026</em><b>Database Administrator · Mobile &amp; Web Developer</b><span>CNSS Djibouti</span>',
+ tl3:'<em>2023 — 2025</em><b>Developer Consultant</b><span>DJIB-DATA-AI-CONSULTING</span>',
+ tl4:'<b>Software Engineering · 5-year degree</b><span>Institut Africain de Djibouti</span>',
+ tl5:'<b>Training: Sage X3 &amp; AX365 Administration</b><span>Additional training</span>',
+ ba_h:'Base',loc_sub:'11.5880° N · 43.1450° E<br>UTC+3 · Africa ↔ Middle East hub',
+ s2:'The <em>toolbox</em>',tools:'03 tools',data_h:'Data',
+ s3:'Case <em>studies</em>',
+ ct_label:'04 — Contact',ct_h:'A project?<br><em>Let\'s build it.</em>',
+ ph:'Phone',lo:'Location',lo_v:'Djibouti, Republic of Djibouti',wa:'Message me on WhatsApp',
+ f_name:'Name',f_sub:'Subject',f_send:'Send message',
+ f_copy:'© 2026 Mohamed Elaf Orbis — Designed and coded in Djibouti'
+};
+const UI={
+ cap0:['<b>Survolez un bloc</b> pour voir son rôle dans la chaîne.','<b>Hover a block</b> to see its role in the chain.'],
+ lvl:{4:['Expert','Expert'],3:['Avancé','Advanced'],2:['Confirmé','Proficient']},
+ filt:{feat:['Phares','Featured'],all:['Tous','All'],mobile:['Mobile','Mobile'],web:['Web','Web'],desktop:['Desktop','Desktop'],ia:['IA','AI']},
+ proj:['Projet','Project'],gh:['Voir sur GitHub','View on GitHub'],
+ search:['Aller à… ou lancer une action','Jump to… or run an action'],
+ sending:['Envoi en cours…','Sending…'],
+ sent:['Message envoyé. Merci, je vous réponds vite !','Message sent. Thank you, I\'ll reply soon!'],
+ fail:['Envoi impossible : ouverture de votre client email…','Could not send: opening your email client…'],
+ opening:['Ouverture de votre client email…','Opening your email client…'],
+ invalid:['Merci de remplir tous les champs.','Please fill in all fields.'],
+ copied:['Email copié ✓','Email copied ✓'],
+ noRes:['Aucun résultat','No results'],
+ titl:['Mohamed Elaf Orbis — Ingénieur logiciel · Full-Stack, Mobile & DBA · Djibouti','Mohamed Elaf Orbis — Software Engineer · Full-Stack, Mobile & DBA · Djibouti'],
+ desc:['Mohamed Elaf Orbis, ingénieur logiciel à Djibouti. Laravel, Flutter, SQL Server, MySQL, Oracle : des systèmes fiables, de l\'écran à la base de données.','Mohamed Elaf Orbis, software engineer in Djibouti. Laravel, Flutter, SQL Server, MySQL, Oracle: reliable systems, from the screen to the database.']
+};
+const CAPS={
+ client:[['Clients','Applications Flutter (Android/iOS) et interfaces web qui consomment l\'API.'],['Clients','Flutter apps (Android/iOS) and web interfaces consuming the API.']],
+ api:[['API REST','Logique métier, authentification et règles de sécurité en Laravel / PHP.'],['REST API','Business logic, authentication and security rules in Laravel / PHP.']],
+ mssql:[['SQL Server','Bases transactionnelles, imports et traitements ETL avec SSIS.'],['SQL Server','Transactional databases, imports and ETL processing with SSIS.']],
+ mysql:[['MySQL','Stockage applicatif des plateformes web et services mobiles.'],['MySQL','Application storage for web platforms and mobile services.']],
+ oracle:[['Oracle','Intégration avec les bases d\'entreprise existantes (PL/SQL).'],['Oracle','Integration with existing enterprise databases (PL/SQL).']],
+ cicd:[['CI / CD','Livraison continue : build, tests et déploiement automatisés.'],['CI / CD','Continuous delivery: automated build, tests and deployment.']]
+};
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-id-card"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">CNSS&MOI</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Écosystème digital complet (web + mobile) pour les services CNSS permettant 
-                            aux assurés une gestion autonome et sécurisée de leurs dossiers.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">Full-Stack</span>
-                            <span class="project-tag">Mobile</span>
-                            <span class="project-tag">CNSS</span>
-                            <span class="project-tag">Cloud</span>
-                        </div>
-                    </div>
-                </div>
+/* ---------- projets (fr|en dans les chaînes marquées) ---------- */
+const GH='https://github.com/Alamaba/';
+const P=[
+ {t:'e-CVR CNSS',c:['web','ia'],feat:1,d:['Plateforme web interne pour les agents de la CNSS : traitement des demandes de Certificat de Vie et de Résidence soumises par les retraités via CNSS&MOI. La vidéo de vérification est transmise à une API Laravel, puis à un service d\'analyse IA (comparaison faciale avec une base Qdrant). Les agents consultent les résultats, valident ou rejettent, et l\'usager reçoit un retour automatisé, avec traçabilité complète des décisions.','Internal web platform for CNSS agents to process Proof-of-Life and Residence Certificate (CVR) requests submitted by retirees through CNSS&MOI. The verification video goes to a Laravel API, then to an AI analysis service (face comparison against a Qdrant database). Agents review the results, approve or reject, and the user gets an automated reply, with full decision traceability.'],f:['App CNSS&MOI','API Laravel','Analyse IA · Qdrant|AI analysis · Qdrant','Agents CNSS|CNSS agents'],k:['Laravel','IA|AI','Qdrant','Vérification faciale|Face verification','Traçabilité|Traceability']},
+ {t:'CNSS&MOI',c:['web','mobile'],feat:1,d:['Écosystème web + mobile pour les services de la CNSS : les assurés gèrent leurs dossiers de façon autonome et sécurisée.','Web + mobile ecosystem for CNSS services: insured members manage their files autonomously and securely.'],f:['Web + Mobile','API','Base CNSS|CNSS database'],k:['Full-Stack','Mobile','CNSS','Cloud']},
+ {t:'MyAfia',c:['mobile'],feat:1,d:['Application cross-platform de prise de rendez-vous médicaux, pour soi ou pour ses proches, avec consultation du dossier médical.','Cross-platform app to book medical appointments, for yourself or your relatives, and to view your medical records.'],f:['App mobile|Mobile app','API','Dossier médical|Medical record'],k:['Flutter','Cross-platform','Santé|Health','Rendez-vous|Appointments']},
+ {t:'e-Vignette',c:['mobile'],feat:1,d:['Application mobile pour l\'achat et la gestion des vignettes automobiles, avec paiement intégré et authentification biométrique.','Mobile app for buying and managing vehicle tax stickers, with integrated payment and biometric authentication.'],f:['App Flutter','API REST','Paiement|Payment'],k:['Flutter','Dart','API REST','Paiement|Payment']},
+ {t:'Booking Al Shifa',c:['web'],feat:1,d:['Application web de réservation de visites du nouvel hôpital CNSS Al Shifa, multilingue (français, arabe, anglais et chinois) et dotée d\'un assistant chatbot.','Web application to book visits to the new CNSS Al Shifa hospital, multilingual (French, Arabic, English and Chinese) and equipped with a chatbot assistant.'],f:['Visiteur|Visitor','Réservation web|Web booking','Chatbot'],k:['Laravel','Multilingue|Multilingual','Chatbot','Réservation|Booking']},
+ {t:'SVAMC Fidelity',c:['mobile'],feat:1,d:['Application mobile officielle du programme de fidélité de SVAMC Djibouti : une carte virtuelle remplace la carte physique. QR code personnel à présenter en caisse pour créditer les points, suivi du solde et de l\'historique en temps réel, gestion du profil et verrouillage par code PIN.','Official mobile app of the SVAMC Djibouti loyalty program: a virtual card replaces the physical one. Personal QR code shown at checkout to credit points, real-time balance and history, profile management and PIN lock.'],f:['App mobile|Mobile app','QR code','Caisse|Checkout','Points'],k:['Flutter','QR code','Fidélité|Loyalty','Code PIN|PIN code']},
+ {t:'e-SIF',c:['web'],d:['Système d\'Information Financière électronique pour la gestion des finances publiques, avec une interface web moderne et sécurisée.','Electronic Financial Information System for public finance management, with a modern and secure web interface.'],f:['Navigateur|Browser','Laravel','MySQL'],k:['PHP','Laravel','MySQL','Sécurité|Security']},
+ {t:'e-Timbre Fiscal',c:['mobile'],d:['Solution mobile sécurisée pour l\'achat et la validation des timbres fiscaux électroniques, avec chiffrement avancé.','Secure mobile solution for buying and validating electronic tax stamps, with advanced encryption.'],f:['App Flutter','Chiffrement|Encryption','API'],k:['Flutter','Blockchain','Chiffrement|Encryption','Sécurité|Security']},
+ {t:'e-TVA',c:['mobile','ia'],d:['Application mobile de déclaration automatisée de la TVA, avec tableau de bord analytique en temps réel.','Mobile app for automated VAT filing, with a real-time analytics dashboard.'],f:['App Flutter','API','Analytics'],k:['Flutter','IA / ML|AI / ML','Analytics','Dashboard']},
+ {t:'Desktop FC',c:['desktop'],d:['Application desktop de gestion des cartes CNSS, connectée à la base de données avec un générateur de rapports.','Desktop app for managing CNSS cards, connected to the database with a report generator.'],f:['Desktop','SQL Server','Rapports|Reports'],k:['Desktop','SQL Server','Rapports|Reports','Performance']},
+ {t:'Chequeman',c:['web','desktop'],d:['Écosystème applicatif composé d\'une application web, d\'un site vitrine, d\'une application desktop Flutter, d\'une API et d\'un module de gestion des licences.','Application ecosystem made of a web app, a showcase website, a Flutter desktop app, an API and a license management module.'],f:['Web','Desktop Flutter','API','Licences|Licenses'],k:['Laravel','Flutter','Desktop','API']},
+ {t:'DocChive',c:['web'],d:['Gestionnaire de documents professionnel.','Professional document manager.'],f:['Web','Laravel','Documents'],k:['Laravel','Documents','Web']},
+ {t:'SoulTalk',c:['web'],d:['Plateforme sociale axée sur la bienveillance et le bien-être mental.','Social platform focused on kindness and mental well-being.'],f:['Web','Laravel','Communauté|Community'],k:['Laravel','Social','Bien-être|Well-being']},
+ {t:'CollectDech',c:['mobile'],d:['Application mobile de gestion intelligente des déchets.','Mobile app for smart waste management.'],f:['App mobile|Mobile app','Collecte|Collection','Suivi|Tracking'],k:['Flutter','Mobile','Environnement|Environment']},
+ {t:'Madaris',c:['mobile'],d:['Application mobile pour Madaris.','Mobile app for Madaris.'],f:['App mobile|Mobile app','API'],k:['Flutter','Mobile']},
+ {t:'EventFlow',c:['web'],g:'EventFlow',d:['Application web de gestion des événements.','Web application for event management.'],f:['Web','Laravel','Événements|Events'],k:['Laravel','Web','Événements|Events']},
+ {t:'Perso',c:['mobile'],g:'Perso',d:['Application pour gérer ses dettes et crédits personnels, avec synchronisation cloud et sécurité biométrique.','App to manage personal debts and loans, with cloud sync and biometric security.'],f:['App mobile|Mobile app','Biométrie|Biometrics','Cloud'],k:['Flutter','Cloud','Biométrie|Biometrics','Finances perso|Personal finance']},
+ {t:'Simulateur de Retraite|Retirement Simulator',c:['web'],g:'Simulateur-de-Retraite',d:['Outil web de simulation de retraite.','Web tool to simulate retirement.'],f:['Navigateur|Browser','Calcul JavaScript|JavaScript calc'],k:['JavaScript','Web','Simulation']}
+];
+const esc=s=>s.replace(/&/g,'&amp;');
+const pad=n=>String(n).padStart(2,'0');
+let filter='feat', cur=0, view=[];
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fas fa-desktop"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Desktop FC System</h3>
-                        <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                            Application desktop haute performance pour la gestion avancée des cartes CNSS 
-                            avec intégration base de données et générateur de rapports intelligent.
-                        </p>
-                        <div class="project-tags">
-                            <span class="project-tag">Desktop</span>
-                            <span class="project-tag">SQL Server</span>
-                            <span class="project-tag">Reports</span>
-                            <span class="project-tag">Performance</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+function renderFilters(){
+  const keys=['feat','all','mobile','web','desktop','ia'];
+  $('#filters').innerHTML=keys.map(k=>{
+    const n=k==='all'?P.length:k==='feat'?P.filter(p=>p.feat).length:P.filter(p=>p.c.includes(k)).length;
+    return `<button type="button" data-f="${k}" aria-pressed="${k===filter}">${tr(UI.filt[k])}<em>${n}</em></button>`;
+  }).join('');
+}
+function renderList(keep){
+  view=P.filter(p=>filter==='all'||(filter==='feat'?p.feat:p.c.includes(filter)));
+  if(!keep) cur=0;
+  $('#plist').innerHTML=view.map((p,i)=>`<li style="animation-delay:${i*40}ms"><button type="button" aria-selected="false" data-idx="${i}"><span class="n">${pad(i+1)}</span><span class="t">${esc(pick(p.t))}</span><i class="fas fa-arrow-right a"></i></button></li>`).join('');
+  sel(cur);
+}
+function sel(i){
+  cur=(i+view.length)%view.length;const p=view[cur];
+  $$('#plist button').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+  $('#pmeta').textContent=`${tr(UI.proj)} ${pad(cur+1)} / ${pad(view.length)}`;
+  $('#pbody').innerHTML=`<h3>${esc(pick(p.t))}</h3><p>${esc(tr(p.d))}</p><div class="flow">${p.f.map(x=>`<span>${esc(pick(x))}</span>`).join('<i class="fas fa-chevron-right"></i>')}</div><div class="chips">${p.k.map(x=>`<span class="chip">${esc(pick(x))}</span>`).join('')}</div>${p.g?`<a class="btn plink" href="${GH+p.g}" target="_blank" rel="noopener"><i class="fab fa-github"></i>${tr(UI.gh)}</a>`:''}`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderList()});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b)sel(+b.dataset.idx)});
+$('#plist').addEventListener('mouseover',e=>{const b=e.target.closest('button[data-idx]');if(b&&matchMedia('(hover:hover)').matches&&+b.dataset.idx!==cur)sel(+b.dataset.idx)});
+$('#prev').onclick=()=>sel(cur-1);$('#next').onclick=()=>sel(cur+1);
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title fade-in">ÉTABLIR CONNEXION</h2>
-            <div class="contact-hud fade-in">
-                <div class="contact-terminal">
-                    <div class="terminal-header">
-                        <div class="terminal-dot"></div>
-                        <div class="terminal-dot" style="background: var(--primary-orange);"></div>
-                        <div class="terminal-dot" style="background: var(--primary-purple);"></div>
-                        <span class="terminal-title">COMMUNICATION_HUB.exe</span>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <strong style="color: var(--primary-cyan);">EMAIL_TERMINAL</strong><br>
-                            <span style="color: var(--text-gray);">mohamed.elaf@djib.dev</span>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <strong style="color: var(--primary-cyan);">COMM_FREQUENCY</strong><br>
-                            <span style="color: var(--text-gray);">+253 77 31 26 80</span>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <strong style="color: var(--primary-cyan);">COORDINATES</strong><br>
-                            <span style="color: var(--text-gray);">Djibouti, République de Djibouti</span>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div>
-                            <strong style="color: var(--primary-cyan);">WEB_PORTAL</strong><br>
-                            <span style="color: var(--text-gray);">www.djibdev.com</span>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <div>
-                            <strong style="color: var(--primary-neon);">STATUS: MISSION_READY</strong><br>
-                            <span style="color: var(--text-gray);">Disponible pour nouveaux défis</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="gaming-form">
-                    <h3 style="font-family: 'Orbitron', monospace; color: var(--primary-cyan); margin-bottom: 2rem;">TRANSMETTRE MESSAGE</h3>
-                    <form>
-                        <div class="form-group">
-                            <label class="form-label">AGENT_NAME</label>
-                            <input type="text" class="form-input" name="name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">EMAIL_ADDRESS</label>
-                            <input type="email" class="form-input" name="email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">MISSION_TYPE</label>
-                            <input type="text" class="form-input" name="subject" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">MESSAGE_CONTENT</label>
-                            <textarea class="form-input" name="message" rows="5" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn-gaming" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i>
-                            TRANSMETTRE DONNÉES
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+/* ---------- compétences : niveaux ---------- */
+function renderLevels(){
+  $$('.sk').forEach(s=>{
+    const l=+s.dataset.l;
+    $('.lv',s).textContent=tr(UI.lvl[l]);
+    $$('.seg i',s).forEach((i,k)=>{i.classList.toggle('on',k<l);i.style.setProperty('--i',k)});
+  });
+}
 
-    <!-- Gaming Footer -->
-    <footer class="gaming-footer">
-        <div class="footer-content">
-            <div>
-                <div class="footer-brand">MEO.DEV_SYSTEMS</div>
-                <p style="color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem;">
-                    Développeur elite spécialisé dans la création d'écosystèmes digitaux 
-                    haute performance. Architecte de solutions technologiques qui révolutionnent 
-                    l'expérience utilisateur et optimisent les processus métier.
-                </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-                    <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem;">Flutter</span>
-                    <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem;">Laravel</span>
-                    <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem;">MySQL</span>
-                    <span style="background: rgba(0, 255, 255, 0.2); color: var(--primary-cyan); padding: 0.3rem 0.8rem; border-radius: 12px; font-size: 0.8rem;">JavaScript</span>
-                </div>
-                <div class="social-gaming">
-                    <a href="https://linkedin.com/in/mohamed-elaf-orbis-430a6b177" target="_blank" class="social-btn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/Alamaba" target="_blank" class="social-btn">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="mailto:mohamed.elaf@djib.dev" class="social-btn">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="http://www.djibdev.com" target="_blank" class="social-btn">
-                        <i class="fas fa-globe"></i>
-                    </a>
-                </div>
-            </div>
+/* ---------- langue ---------- */
+const FR={};
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-i]').forEach(el=>{
+    const k=el.dataset.i; 
+    if(!(k in FR)) FR[k]=el.innerHTML;
+    el.innerHTML = LANG==='fr' ? FR[k] : (EN[k] ?? FR[k]);
+  });
+  $('#lang').textContent = LANG==='fr' ? 'EN' : 'FR';
+  document.title=tr(UI.titl);
+  $('meta[name=description]').content=tr(UI.desc);
+  $('#cmdIn').placeholder=tr(UI.search);
+  $('#cap').innerHTML=tr(UI.cap0);
+  $('#cvBtn').href=`assets/CV-Mohamed-Elaf-Orbis-${LANG.toUpperCase()}.pdf`;
+  renderFilters(); renderList(true); renderLevels();
+  if(cmd.classList.contains('open')) render();
+}
+$('#lang').onclick=()=>{LANG=LANG==='fr'?'en':'fr';localStorage.setItem('lang',LANG);applyLang()};
 
-            <div>
-                <h3 style="color: var(--primary-cyan); font-family: 'Orbitron', monospace; margin-bottom: 1rem;">NAVIGATION</h3>
-                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-                    <a href="#home" style="color: var(--text-gray); text-decoration: none; transition: color 0.3s ease;">ACCUEIL</a>
-                    <a href="#about" style="color: var(--text-gray); text-decoration: none; transition: color 0.3s ease;">PROFIL</a>
-                    <a href="#skills" style="color: var(--text-gray); text-decoration: none; transition: color 0.3s ease;">COMPÉTENCES</a>
-                    <a href="#projects" style="color: var(--text-gray); text-decoration: none; transition: color 0.3s ease;">PROJETS</a>
-                    <a href="#contact" style="color: var(--text-gray); text-decoration: none; transition: color 0.3s ease;">CONTACT</a>
-                </div>
-            </div>
+/* ---------- horloge, thème, menu ---------- */
+const clk=$('#clock');
+(function tick(){clk.textContent=new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Djibouti',hour:'2-digit',minute:'2-digit'});setTimeout(tick,10000)})();
+$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);$('meta[name=theme-color]').content=n==='dark'?'#0b0d11':'#f2f0e9'};
+const mnav=$('#mnav'),burger=$('#burger');
+function menu(open){mnav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.innerHTML=`<i class="fas fa-${open?'xmark':'bars'}"></i>`;document.body.style.overflow=open?'hidden':''}
+burger.onclick=()=>menu(!mnav.classList.contains('open'));
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('resize',()=>{if(innerWidth>1000)menu(false)});
 
-            <div>
-                <h3 style="color: var(--primary-cyan); font-family: 'Orbitron', monospace; margin-bottom: 1rem;">SERVICES</h3>
-                <div style="display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-gray);">
-                    <span>Développement Web</span>
-                    <span>Applications Mobile</span>
-                    <span>Administration BDD</span>
-                    <span>Consultation IT</span>
-                    <span>Architecture Cloud</span>
-                </div>
-            </div>
-        </div>
-        
-        <div style="border-top: 1px solid rgba(0, 255, 255, 0.3); padding: 1.5rem 2rem; text-align: center;">
-            <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                <span style="color: var(--text-gray); font-family: 'Orbitron', monospace;">© 2025 MEO.DEV - TOUS DROITS RÉSERVÉS</span>
-                <span style="color: var(--text-gray); display: flex; align-items: center; gap: 0.5rem;">
-                    CODÉ AVEC <i class="fas fa-heart" style="color: var(--primary-neon); animation: pulse 2s ease-in-out infinite;"></i> À DJIBOUTI
-                </span>
-            </div>
-        </div>
-    </footer>
+const secs=$$('main section[id]'), links=$$('.links a');
+function spy(){let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-200)c=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c))}
+addEventListener('scroll',spy,{passive:true});spy();
 
-    <script>
-        // Particle System
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + 'vw';
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            particle.style.animationDelay = Math.random() * 2 + 's';
-            
-            document.getElementById('particles').appendChild(particle);
-            
-            setTimeout(() => {
-                particle.remove();
-            }, 20000);
-        }
+/* ---------- schéma ---------- */
+const NS='http://www.w3.org/2000/svg';
+[['p1',2.4,0],['p1',2.4,1.2],['p2',2.8,.4],['p3',2.2,.9],['p4',3,1.5],['p5',1.8,.3],['p3',2.2,2],['p2',2.8,1.8]].forEach(([id,d,b])=>{
+  const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<circle class="pkt-glow" r="7"/><circle class="pkt" r="3.2"/><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" rotate="auto"><mpath href="#${id}"/></animateMotion>`;
+  $('#pkts').appendChild(g);
+});
+$$('.node').forEach(n=>{
+  const show=()=>{const [t,d]=tr(CAPS[n.dataset.k]);$('#cap').innerHTML=`<b>${t}</b> — ${d}`};
+  ['mouseenter','focus','click'].forEach(ev=>n.addEventListener(ev,show));
+  n.setAttribute('tabindex','0');
+});
 
-        // Create particles continuously
-        setInterval(createParticle, 500);
+/* ---------- révélations ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
 
-        // Update HUD time
-        function updateTime() {
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('fr-FR', {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            });
-            document.getElementById('game-time').textContent = timeString;
-        }
+/* ---------- contact ---------- */
+$('#copyMail').onclick=async()=>{try{await navigator.clipboard.writeText('mohamed.elaf.orbis@gmail.com')}catch{}toast(tr(UI.copied))};
+/* Envoi direct (optionnel) : colle ici l'URL d'un service de formulaire, ex. https://formsubmit.co/ajax/<ALIAS>
+   Tant que c'est vide, le formulaire ouvre le client email du visiteur. */
+const FORM_ENDPOINT='';
+const form=$('#form'),note=$('#note'),sendBtn=$('#send');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(form));
+  if(d._honey) return;                                   // anti-spam
+  if(!form.checkValidity()){form.reportValidity();note.textContent=tr(UI.invalid);return}
+  sendBtn.disabled=true;note.textContent=tr(UI.sending);
+  try{
+    if(!FORM_ENDPOINT) throw new Error('no-endpoint');   // pas de service configuré → client mail
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:d.name,email:d.email,subject:d.subject,message:d.message,_subject:'Portfolio — '+d.subject,_replyto:d.email,_template:'table',_captcha:'false'})});
+    const j=await r.json();
+    if(!r.ok||String(j.success)==='false') throw new Error('send');
+    note.textContent=tr(UI.sent);toast(tr(UI.sent));form.reset();
+  }catch{
+    note.textContent=tr(FORM_ENDPOINT?UI.fail:UI.opening);
+    const body=`${d.name} <${d.email}>\n\n${d.message}`;
+    location.href=`mailto:mohamed.elaf.orbis@gmail.com?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+  }finally{sendBtn.disabled=false}
+});
 
-        setInterval(updateTime, 1000);
-        updateTime();
+/* ---------- palette de commandes ---------- */
+const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
+const acts=[
+ [['Aller au profil','Go to profile'],'01',go('about')],[['Aller aux compétences','Go to skills'],'02',go('skills')],[['Aller aux projets','Go to projects'],'03',go('projects')],[['Aller au contact','Go to contact'],'04',go('contact')],
+ [['Télécharger le CV','Download CV'],'pdf',()=>$('#cvBtn').click()],
+ [['Copier l\'email','Copy email'],'action',()=>$('#copyMail').click()],
+ [['Ouvrir GitHub','Open GitHub'],'lien',()=>open('https://github.com/Alamaba','_blank')],
+ [['Ouvrir LinkedIn','Open LinkedIn'],'lien',()=>open('https://linkedin.com/in/mohamed-elaf-orbis-430a6b177','_blank')],
+ [['Changer de thème','Toggle theme'],'action',()=>$('#theme').click()],
+ [['Changer de langue','Switch language'],'FR / EN',()=>$('#lang').click()]
+];
+const cmd=$('#cmd'),cin=$('#cmdIn'),cl=$('#cmdList');let items=[],si=0;
+function render(){
+  const q=cin.value.toLowerCase();items=acts.filter(a=>tr(a[0]).toLowerCase().includes(q));si=Math.min(si,Math.max(items.length-1,0));
+  cl.innerHTML=items.map((a,i)=>`<li class="${i===si?'sel':''}" data-idx="${i}">${tr(a[0])}<span>${a[1]}</span></li>`).join('')||`<li>${tr(UI.noRes)}</li>`;
+}
+const run=i=>{const a=items[i];if(!a)return;close();setTimeout(a[2],50)};
+function openC(){cmd.classList.add('open');cin.value='';si=0;render();cin.focus()}
+function close(){cmd.classList.remove('open')}
+$('#openCmd').onclick=openC;
+cmd.addEventListener('mousedown',e=>{if(e.target===cmd)close()});
+cl.addEventListener('click',e=>{const li=e.target.closest('li[data-idx]');if(li)run(+li.dataset.idx)});
+cin.addEventListener('input',()=>{si=0;render()});
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd.classList.contains('open')?close():openC();return}
+  if(e.key==='Escape'&&mnav.classList.contains('open'))menu(false);
+  if(!cmd.classList.contains('open'))return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowDown'){e.preventDefault();si=(si+1)%items.length;render()}
+  else if(e.key==='ArrowUp'){e.preventDefault();si=(si-1+items.length)%items.length;render()}
+  else if(e.key==='Enter'){e.preventDefault();run(si)}
+});
 
-        // Smooth scrolling
-        document.querySelectorAll('.nav-item').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                if (targetSection) {
-                    targetSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    
-                    // Update active navigation
-                    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-                    this.classList.add('active');
-                }
-            });
-        });
-
-        // Active navigation on scroll
-        function updateActiveNav() {
-            const sections = document.querySelectorAll('section[id]');
-            const navItems = document.querySelectorAll('.nav-item');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 300)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navItems.forEach(item => {
-                item.classList.remove('active');
-                if (item.getAttribute('href') === `#${current}`) {
-                    item.classList.add('active');
-                }
-            });
-        }
-
-        window.addEventListener('scroll', updateActiveNav);
-
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all fade-in elements
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Skill bar animations
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const skillBars = entry.target.querySelectorAll('.skill-progress');
-                    skillBars.forEach(bar => {
-                        const width = bar.style.getPropertyValue('--skill-width') || bar.style.width;
-                        bar.style.animation = 'none';
-                        setTimeout(() => {
-                            bar.style.animation = 'fillSkill 2s ease-out forwards';
-                        }, 100);
-                    });
-                    skillObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.gaming-card').forEach(el => {
-            if (el.querySelector('.skill-progress')) {
-                skillObserver.observe(el);
-            }
-        });
-
-        // Counter animation for stats
-        function animateCounter(element, target, duration = 2000) {
-            let start = 0;
-            const increment = target / (duration / 16);
-            
-            function updateCounter() {
-                start += increment;
-                if (start < target) {
-                    element.textContent = Math.floor(start) + (target >= 10 ? '+' : '');
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    element.textContent = target + (target >= 10 ? '+' : '') + (target < 100 ? '%' : '');
-                }
-            }
-            
-            updateCounter();
-        }
-
-        // Initialize counters when stats section is visible
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counters = entry.target.querySelectorAll('.stat-number');
-                    counters.forEach(counter => {
-                        const text = counter.textContent;
-                        const target = parseInt(text);
-                        if (target) {
-                            animateCounter(counter, target);
-                        }
-                    });
-                    statsObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.hero-stats').forEach(el => {
-            statsObserver.observe(el);
-        });
-
-        // Gaming button effects
-        document.querySelectorAll('.btn-gaming').forEach(btn => {
-            btn.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-3px) scale(1.05)';
-            });
-            
-            btn.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
-            });
-            
-            btn.addEventListener('click', function(e) {
-                // Create ripple effect
-                const ripple = document.createElement('span');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                
-                ripple.style.cssText = `
-                    position: absolute;
-                    width: ${size}px;
-                    height: ${size}px;
-                    left: ${x}px;
-                    top: ${y}px;
-                    background: rgba(255, 255, 255, 0.3);
-                    border-radius: 50%;
-                    transform: scale(0);
-                    animation: ripple 0.6s ease-out;
-                    pointer-events: none;
-                `;
-                
-                this.style.position = 'relative';
-                this.style.overflow = 'hidden';
-                this.appendChild(ripple);
-                
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-
-        // Add ripple animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes ripple {
-                to {
-                    transform: scale(2);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Gaming card hover effects
-        document.querySelectorAll('.gaming-card, .project-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-10px) scale(1.02)';
-                this.style.boxShadow = '0 25px 50px rgba(0, 255, 255, 0.3)';
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
-                this.style.boxShadow = '';
-            });
-        });
-
-        // Form submission with gaming feedback
-        document.querySelector('.gaming-form form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const subject = formData.get('subject');
-            const message = formData.get('message');
-            
-            // Create mailto link
-            const mailtoLink = `mailto:mohamed.elaf@djib.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Agent: ${name}\nEmail: ${email}\n\nMission Type: ${subject}\n\nMessage Content:\n${message}`)}`;
-            
-            // Gaming style success notification
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
-                color: white;
-                padding: 2rem;
-                border-radius: 15px;
-                font-family: 'Orbitron', monospace;
-                font-weight: 600;
-                z-index: 10000;
-                box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
-                border: 2px solid var(--primary-cyan);
-                text-align: center;
-                animation: popIn 0.5s ease-out;
-            `;
-            notification.innerHTML = `
-                <div style="font-size: 2rem; margin-bottom: 1rem;">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <div>TRANSMISSION INITIÉE</div>
-                <div style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">
-                    Votre client email va s'ouvrir
-                </div>
-            `;
-            
-            document.body.appendChild(notification);
-            
-            // Open email client
-            window.location.href = mailtoLink;
-            
-            // Remove notification after 3 seconds
-            setTimeout(() => {
-                notification.style.animation = 'popOut 0.5s ease-in forwards';
-                setTimeout(() => notification.remove(), 500);
-            }, 3000);
-            
-            // Reset form
-            this.reset();
-        });
-
-        // Add pop-in/out animations
-        const popStyle = document.createElement('style');
-        popStyle.textContent = `
-            @keyframes popIn {
-                0% {
-                    transform: translate(-50%, -50%) scale(0);
-                    opacity: 0;
-                }
-                100% {
-                    transform: translate(-50%, -50%) scale(1);
-                    opacity: 1;
-                }
-            }
-            @keyframes popOut {
-                0% {
-                    transform: translate(-50%, -50%) scale(1);
-                    opacity: 1;
-                }
-                100% {
-                    transform: translate(-50%, -50%) scale(0);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(popStyle);
-
-        // Gaming glitch effect for title
-        function createGlitchEffect() {
-            const title = document.querySelector('.hero-title');
-            title.style.animation = 'glitch 0.3s ease-in-out';
-            
-            setTimeout(() => {
-                title.style.animation = '';
-            }, 300);
-        }
-
-        // Add glitch animation
-        const glitchStyle = document.createElement('style');
-        glitchStyle.textContent = `
-            @keyframes glitch {
-                0%, 100% { transform: translate(0); }
-                20% { transform: translate(-2px, 2px); }
-                40% { transform: translate(-2px, -2px); }
-                60% { transform: translate(2px, 2px); }
-                80% { transform: translate(2px, -2px); }
-            }
-        `;
-        document.head.appendChild(glitchStyle);
-
-        // Trigger glitch effect randomly
-        setInterval(() => {
-            if (Math.random() < 0.1) { // 10% chance every 5 seconds
-                createGlitchEffect();
-            }
-        }, 5000);
-
-        // Add typing effect for descriptions
-        function typeWriter(element, text, speed = 50) {
-            let i = 0;
-            element.innerHTML = '';
-            
-            function type() {
-                if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                } else {
-                    // Add cursor blink effect
-                    const cursor = document.createElement('span');
-                    cursor.innerHTML = '|';
-                    cursor.style.animation = 'blink 1s infinite';
-                    element.appendChild(cursor);
-                    
-                    setTimeout(() => {
-                        cursor.remove();
-                    }, 3000);
-                }
-            }
-            
-            setTimeout(type, 1000);
-        }
-
-        // Add blink animation for cursor
-        const blinkStyle = document.createElement('style');
-        blinkStyle.textContent = `
-            @keyframes blink {
-                0%, 50% { opacity: 1; }
-                51%, 100% { opacity: 0; }
-            }
-        `;
-        document.head.appendChild(blinkStyle);
-
-        // Initialize typing effect on hero description
-        window.addEventListener('load', () => {
-            const heroDescription = document.querySelector('.hero-description');
-            const originalText = heroDescription.textContent;
-            typeWriter(heroDescription, originalText, 30);
-        });
-
-        // Enhanced social links hover effects
-        document.querySelectorAll('.social-btn').forEach(btn => {
-            btn.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-5px) rotate(10deg) scale(1.2)';
-                this.style.boxShadow = '0 15px 35px rgba(0, 255, 255, 0.6)';
-            });
-            
-            btn.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) rotate(0deg) scale(1)';
-                this.style.boxShadow = '';
-            });
-        });
-
-        // Add scanning line effect
-        function createScanLine() {
-            const scanLine = document.createElement('div');
-            scanLine.style.cssText = `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 2px;
-                background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
-                z-index: 9999;
-                animation: scanMove 3s ease-in-out;
-                pointer-events: none;
-                box-shadow: 0 0 10px var(--primary-cyan);
-            `;
-            
-            document.body.appendChild(scanLine);
-            
-            setTimeout(() => scanLine.remove(), 3000);
-        }
-
-        // Add scan line animation
-        const scanStyle = document.createElement('style');
-        scanStyle.textContent = `
-            @keyframes scanMove {
-                0% { transform: translateY(0); opacity: 0; }
-                10% { opacity: 1; }
-                90% { opacity: 1; }
-                100% { transform: translateY(100vh); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(scanStyle);
-
-        // Trigger scan line occasionally
-        setInterval(() => {
-            if (Math.random() < 0.05) { // 5% chance every 10 seconds
-                createScanLine();
-            }
-        }, 10000);
-
-     
-    
-    </script>
+applyLang();
+</script>
 </body>
 </html>

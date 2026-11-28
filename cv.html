@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Mohamed Elaf Orbis</title>
+<meta name="robots" content="noindex">
+<style>
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:10pt;line-height:1.45;color:#101319;background:#fff}
+.page{width:210mm;min-height:297mm;margin:0 auto;padding:14mm 15mm;display:grid;grid-template-columns:62mm 1fr;gap:10mm}
+[lang=fr] [data-l=en],[lang=en] [data-l=fr]{display:none!important}
+aside{border-right:1px solid #d9d6cc;padding-right:8mm}
+.photo{width:34mm;height:34mm;border-radius:50%;object-fit:cover;margin-bottom:5mm;border:1px solid #d9d6cc}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:25pt;line-height:1.02;letter-spacing:-.02em}
+.role{margin-top:2.5mm;color:#2338ff;font-weight:600;font-size:10.5pt}
+h2{font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#5d6470;font-weight:600;margin:6.5mm 0 2.2mm;padding-bottom:1.2mm;border-bottom:1px solid #d9d6cc}
+aside h2:first-of-type{margin-top:7mm}
+.sec h2:first-child{margin-top:0}
+ul{list-style:none}
+aside li{margin-bottom:1.3mm;font-size:9pt;word-break:break-word}
+aside .k{display:block;font-size:7.5pt;color:#5d6470;text-transform:uppercase;letter-spacing:.06em}
+.tags{display:flex;flex-wrap:wrap;gap:1.4mm}
+.tags span{border:1px solid #bfbcb2;border-radius:99px;padding:.3mm 2.4mm;font-size:8pt}
+.sum{font-size:10pt;margin-bottom:1mm}
+.job{margin-bottom:3.6mm;break-inside:avoid}
+.job .top{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
+.job b{font-size:10.5pt}
+.job .date{font-size:8.5pt;color:#ff5a1f;font-weight:600;white-space:nowrap}
+.job .org{color:#5d6470;font-size:9pt}
+.proj{margin-bottom:2.6mm;break-inside:avoid}
+.proj b{font-size:9.5pt}
+.proj p{font-size:9pt;color:#3a404a}
+.skill{margin-bottom:1.6mm;font-size:9pt}
+.skill small{color:#5d6470;float:right}
+.foot{margin-top:5mm;font-size:8pt;color:#5d6470}
+@media screen{body{background:#e9e6dc;padding:10mm 0}.page{background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.15)}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script>
+  const q=new URLSearchParams(location.search).get('lang');
+  document.documentElement.lang = q==='en' ? 'en' : 'fr';
+</script>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <img class="photo" src="assets/profile.jpg" alt="">
+    <h1>Mohamed<br>Elaf Orbis</h1>
+    <div class="role"><span data-l="fr">Ingénieur Innovation &amp; IA</span><span data-l="en">Innovation &amp; AI Engineer</span></div>
+
+    <h2>Contact</h2>
+    <ul>
+      <li><span class="k">Email</span>mohamed.elaf.orbis@gmail.com</li>
+      <li><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span>+253 77 31 26 80</li>
+      <li><span class="k"><span data-l="fr">Localisation</span><span data-l="en">Location</span></span>Djibouti</li>
+      <li><span class="k">Web</span>www.djibdev.com</li>
+      <li><span class="k">GitHub</span>github.com/Alamaba</li>
+      <li><span class="k">LinkedIn</span>mohamed-elaf-orbis-430a6b177</li>
+    </ul>
+
+    <h2><span data-l="fr">Compétences</span><span data-l="en">Skills</span></h2>
+    <div class="skill">Flutter &amp; Dart <small data-l="fr">Avancé</small><small data-l="en">Advanced</small></div>
+    <div class="skill">PHP &amp; Laravel <small>Expert</small></div>
+    <div class="skill">JavaScript &amp; jQuery <small data-l="fr">Avancé</small><small data-l="en">Advanced</small></div>
+    <div class="skill">HTML5 &amp; CSS3 <small>Expert</small></div>
+    <div class="skill">SQL Server <small data-l="fr">Avancé</small><small data-l="en">Advanced</small></div>
+    <div class="skill">MySQL <small>Expert</small></div>
+    <div class="skill">Oracle <small data-l="fr">Confirmé</small><small data-l="en">Proficient</small></div>
+
+    <h2><span data-l="fr">Domaines</span><span data-l="en">Domains</span></h2>
+    <div class="tags"><span>API REST</span><span>MVC</span><span data-l="fr">Sécurité</span><span data-l="en">Security</span><span>CI/CD</span><span>Sage X3</span><span>AX365</span><span data-l="fr">Optimisation SQL</span><span data-l="en">SQL optimization</span></div>
+
+    <h2><span data-l="fr">Langues</span><span data-l="en">Languages</span></h2>
+    <div class="tags"><span data-l="fr">Français</span><span data-l="en">French</span><span data-l="fr">Arabe</span><span data-l="en">Arabic</span><span data-l="fr">Anglais</span><span data-l="en">English</span></div>
+  </aside>
+
+  <section class="sec">
+    <h2><span data-l="fr">Profil</span><span data-l="en">Profile</span></h2>
+    <p class="sum" data-l="fr">Ingénieur logiciel diplômé en Génie Logiciel (Bac +5). Je conçois des solutions digitales de bout en bout : de l'API et du schéma de base de données jusqu'à l'application mobile entre les mains de l'utilisateur. Disponible pour des collaborations locales et internationales.</p>
+    <p class="sum" data-l="en">Software engineer with a 5-year degree in Software Engineering. I build end-to-end digital solutions: from the API and database schema to the mobile app in the user's hands. Available for local and international collaborations.</p>
+
+    <h2><span data-l="fr">Expérience</span><span data-l="en">Experience</span></h2>
+    <div class="job"><div class="top"><b data-l="fr">Ingénieur Innovation &amp; Intelligence Artificielle</b><b data-l="en">Innovation &amp; Artificial Intelligence Engineer</b><span class="date"><span data-l="fr">2026 — Aujourd'hui</span><span data-l="en">2026 — Present</span></span></div><div class="org">CNSS Djibouti</div></div>
+    <div class="job"><div class="top"><b data-l="fr">Administrateur de bases de données · Développeur mobile &amp; web</b><b data-l="en">Database Administrator · Mobile &amp; Web Developer</b><span class="date">2021 — 2026</span></div><div class="org">CNSS Djibouti</div></div>
+    <div class="job"><div class="top"><b data-l="fr">Consultant développeur</b><b data-l="en">Developer Consultant</b><span class="date">2023 — 2025</span></div><div class="org">DJIB-DATA-AI-CONSULTING</div></div>
+
+    <h2><span data-l="fr">Formation</span><span data-l="en">Education</span></h2>
+    <div class="job"><div class="top"><b data-l="fr">Génie Logiciel · Bac +5</b><b data-l="en">Software Engineering · 5-year degree</b></div><div class="org">Institut Africain de Djibouti</div></div>
+    <div class="job"><div class="top"><b data-l="fr">Formation : Administration Sage X3 &amp; AX365</b><b data-l="en">Training: Sage X3 &amp; AX365 Administration</b></div><div class="org"><span data-l="fr">Formation complémentaire</span><span data-l="en">Additional training</span></div></div>
+
+    <h2><span data-l="fr">Projets sélectionnés</span><span data-l="en">Selected projects</span></h2>
+    <div class="proj"><b>e-CVR CNSS</b><p data-l="fr">Plateforme web de traitement des certificats de vie et de résidence : vidéo de vérification, analyse IA par comparaison faciale (Qdrant), validation par les agents, traçabilité des décisions.</p><p data-l="en">Web platform processing proof-of-life and residence certificates: verification video, AI face-comparison analysis (Qdrant), agent validation, full decision traceability.</p></div>
+    <div class="proj"><b>CNSS&amp;MOI</b><p data-l="fr">Écosystème web + mobile permettant aux assurés de gérer leurs dossiers de façon autonome et sécurisée.</p><p data-l="en">Web + mobile ecosystem letting insured members manage their files autonomously and securely.</p></div>
+    <div class="proj"><b>MyAfia</b><p data-l="fr">Application cross-platform de prise de rendez-vous médicaux et de consultation du dossier médical.</p><p data-l="en">Cross-platform app for booking medical appointments and viewing medical records.</p></div>
+    <div class="proj"><b>e-Vignette</b><p data-l="fr">Application mobile d'achat et de gestion des vignettes automobiles, paiement intégré et biométrie.</p><p data-l="en">Mobile app to buy and manage vehicle tax stickers, with integrated payment and biometrics.</p></div>
+    <div class="proj"><b>Booking Al Shifa</b><p data-l="fr">Réservation de visites du nouvel hôpital CNSS Al Shifa : multilingue (FR, AR, EN, ZH) et chatbot.</p><p data-l="en">Visit booking for the new CNSS Al Shifa hospital: multilingual (FR, AR, EN, ZH) with a chatbot.</p></div>
+    <div class="proj"><b>SVAMC Fidelity</b><p data-l="fr">Carte de fidélité virtuelle avec QR code, suivi des points en temps réel et verrouillage par PIN.</p><p data-l="en">Virtual loyalty card with QR code, real-time points tracking and PIN lock.</p></div>
+    <p class="foot" data-l="fr">Portfolio complet : projets, détails techniques et contact en ligne.</p>
+    <p class="foot" data-l="en">Full portfolio: projects, technical details and contact online.</p>
+  </section>
+</div>
+</body>
+</html>

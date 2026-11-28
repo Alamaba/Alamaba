@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alamaba.github.io/Alamaba/sitemap.xml
