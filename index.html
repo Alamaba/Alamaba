@@ -289,7 +289,13 @@ footer{padding:2.5rem 0 3rem}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters button em{font-style:normal;opacity:.55}
 .plist li{animation:fadeup .45s both}
-.plink{margin-top:1.4rem;display:inline-flex}
+.plinks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.plink{height:42px;font-size:.85rem;padding:0 1.1rem}
+.shot{margin:-1.6rem -1.4rem 1.5rem;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:.55rem .9rem;border-bottom:1px solid var(--line);background:var(--card)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot .bar span{margin-left:.6rem;flex:1;max-width:60%;font-family:var(--mono);font-size:.68rem;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.12rem .8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* niveaux de compétence */
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -595,7 +601,7 @@ const UI={
  cap0:['<b>Survolez un bloc</b> pour voir son rôle dans la chaîne.','<b>Hover a block</b> to see its role in the chain.'],
  lvl:{4:['Expert','Expert'],3:['Avancé','Advanced'],2:['Confirmé','Proficient']},
  filt:{feat:['Phares','Featured'],all:['Tous','All'],mobile:['Mobile','Mobile'],web:['Web','Web'],desktop:['Desktop','Desktop'],ia:['IA','AI']},
- proj:['Projet','Project'],gh:['Voir sur GitHub','View on GitHub'],
+ proj:['Projet','Project'],live:['Voir le site en ligne','Visit live site'],gh:['Voir sur GitHub','View on GitHub'],
  search:['Aller à… ou lancer une action','Jump to… or run an action'],
  sending:['Envoi en cours…','Sending…'],
  sent:['Message envoyé. Merci, je vous réponds vite !','Message sent. Thank you, I\'ll reply soon!'],
@@ -629,14 +635,14 @@ const P=[
  {t:'e-Timbre Fiscal',c:['mobile'],d:['Solution mobile sécurisée pour l\'achat et la validation des timbres fiscaux électroniques, avec chiffrement avancé.','Secure mobile solution for buying and validating electronic tax stamps, with advanced encryption.'],f:['App Flutter','Chiffrement|Encryption','API'],k:['Flutter','Blockchain','Chiffrement|Encryption','Sécurité|Security']},
  {t:'e-TVA',c:['mobile','ia'],d:['Application mobile de déclaration automatisée de la TVA, avec tableau de bord analytique en temps réel.','Mobile app for automated VAT filing, with a real-time analytics dashboard.'],f:['App Flutter','API','Analytics'],k:['Flutter','IA / ML|AI / ML','Analytics','Dashboard']},
  {t:'Desktop FC',c:['desktop'],d:['Application desktop de gestion des cartes CNSS, connectée à la base de données avec un générateur de rapports.','Desktop app for managing CNSS cards, connected to the database with a report generator.'],f:['Desktop','SQL Server','Rapports|Reports'],k:['Desktop','SQL Server','Rapports|Reports','Performance']},
- {t:'Chequeman',c:['web','desktop'],d:['Écosystème applicatif composé d\'une application web, d\'un site vitrine, d\'une application desktop Flutter, d\'une API et d\'un module de gestion des licences.','Application ecosystem made of a web app, a showcase website, a Flutter desktop app, an API and a license management module.'],f:['Web','Desktop Flutter','API','Licences|Licenses'],k:['Laravel','Flutter','Desktop','API']},
+ {t:'Chequeman',c:['web','desktop'],img:'chequeman.jpg',url:'https://xn--chqueman-20a.com/',urlLabel:'chèqueman.com',d:['ChèqueMan : application desktop qui centralise l\'émission, l\'impression et le suivi des chèques, avec données stockées en local. L\'écosystème comprend aussi un site vitrine, une API et un module de gestion des licences.','ChèqueMan: desktop application that centralizes issuing, printing and tracking of cheques, with data stored locally. The ecosystem also includes a showcase website, an API and a license management module.'],f:['Desktop Flutter','Impression|Printing','API','Licences|Licenses'],k:['Laravel','Flutter','Desktop','API']},
  {t:'DocChive',c:['web'],d:['Gestionnaire de documents professionnel.','Professional document manager.'],f:['Web','Laravel','Documents'],k:['Laravel','Documents','Web']},
  {t:'SoulTalk',c:['web'],d:['Plateforme sociale axée sur la bienveillance et le bien-être mental.','Social platform focused on kindness and mental well-being.'],f:['Web','Laravel','Communauté|Community'],k:['Laravel','Social','Bien-être|Well-being']},
  {t:'CollectDech',c:['mobile'],d:['Application mobile de gestion intelligente des déchets.','Mobile app for smart waste management.'],f:['App mobile|Mobile app','Collecte|Collection','Suivi|Tracking'],k:['Flutter','Mobile','Environnement|Environment']},
- {t:'Madaris',c:['mobile'],d:['Application mobile pour Madaris.','Mobile app for Madaris.'],f:['App mobile|Mobile app','API'],k:['Flutter','Mobile']},
+ {t:'Madaris',c:['web','mobile'],img:'madaris.jpg',url:'https://madarisdj.com/',d:['Plateforme de gestion scolaire qui connecte directeurs, enseignants, élèves et parents : gestion des classes, suivi des progrès et partage des actualités. Disponible en web et en application mobile.','School management platform connecting principals, teachers, students and parents: class management, progress tracking and news sharing. Available on the web and as a mobile app.'],f:['Web','App mobile|Mobile app','API'],k:['Web','Flutter','Éducation|Education','Multi-rôles|Multi-role']},
  {t:'EventFlow',c:['web'],g:'EventFlow',d:['Application web de gestion des événements.','Web application for event management.'],f:['Web','Laravel','Événements|Events'],k:['Laravel','Web','Événements|Events']},
  {t:'Perso',c:['mobile'],g:'Perso',d:['Application pour gérer ses dettes et crédits personnels, avec synchronisation cloud et sécurité biométrique.','App to manage personal debts and loans, with cloud sync and biometric security.'],f:['App mobile|Mobile app','Biométrie|Biometrics','Cloud'],k:['Flutter','Cloud','Biométrie|Biometrics','Finances perso|Personal finance']},
- {t:'Simulateur de Retraite|Retirement Simulator',c:['web'],g:'Simulateur-de-Retraite',d:['Outil web de simulation de retraite.','Web tool to simulate retirement.'],f:['Navigateur|Browser','Calcul JavaScript|JavaScript calc'],k:['JavaScript','Web','Simulation']}
+ {t:'Simulateur de Retraite|Retirement Simulator',c:['web'],g:'Simulateur-de-Retraite',img:'simulateur.jpg',url:'https://alamaba.github.io/Simulateur-de-Retraite/simulateur.html',d:['Simulateur de pension pour la République de Djibouti : estimation en temps réel selon le régime (RG, FCT, FNP, DMG), compte à rebours jusqu\'au départ, fiche PDF et application installable. Résultats indicatifs.','Pension simulator for the Republic of Djibouti: real-time estimate by scheme (RG, FCT, FNP, DMG), countdown to retirement, PDF sheet and installable app. Indicative results.'],f:['Navigateur|Browser','Calcul JavaScript|JavaScript calc','Fiche PDF|PDF sheet'],k:['JavaScript','PWA','Simulation','PDF']}
 ];
 const esc=s=>s.replace(/&/g,'&amp;');
 const pad=n=>String(n).padStart(2,'0');
@@ -655,11 +661,17 @@ function renderList(keep){
   $('#plist').innerHTML=view.map((p,i)=>`<li style="animation-delay:${i*40}ms"><button type="button" aria-selected="false" data-idx="${i}"><span class="n">${pad(i+1)}</span><span class="t">${esc(pick(p.t))}</span><i class="fas fa-arrow-right a"></i></button></li>`).join('');
   sel(cur);
 }
+function shot(p){
+  if(!p.img) return '';
+  const host = p.urlLabel || (p.url ? new URL(p.url).hostname : '');
+  const alt = tr(["Capture d'écran de ","Screenshot of "]) + pick(p.t);
+  return `<figure class="shot"><div class="bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><img src="assets/projects/${p.img}" alt="${esc(alt)}" width="1280" height="800" loading="lazy"></figure>`;
+}
 function sel(i){
   cur=(i+view.length)%view.length;const p=view[cur];
   $$('#plist button').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
   $('#pmeta').textContent=`${tr(UI.proj)} ${pad(cur+1)} / ${pad(view.length)}`;
-  $('#pbody').innerHTML=`<h3>${esc(pick(p.t))}</h3><p>${esc(tr(p.d))}</p><div class="flow">${p.f.map(x=>`<span>${esc(pick(x))}</span>`).join('<i class="fas fa-chevron-right"></i>')}</div><div class="chips">${p.k.map(x=>`<span class="chip">${esc(pick(x))}</span>`).join('')}</div>${p.g?`<a class="btn plink" href="${GH+p.g}" target="_blank" rel="noopener"><i class="fab fa-github"></i>${tr(UI.gh)}</a>`:''}`;
+  $('#pbody').innerHTML=`${shot(p)}<h3>${esc(pick(p.t))}</h3><p>${esc(tr(p.d))}</p><div class="flow">${p.f.map(x=>`<span>${esc(pick(x))}</span>`).join('<i class="fas fa-chevron-right"></i>')}</div><div class="chips">${p.k.map(x=>`<span class="chip">${esc(pick(x))}</span>`).join('')}</div><div class="plinks">${p.url?`<a class="btn plink primary" href="${p.url}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>${tr(UI.live)}</a>`:''}${p.g?`<a class="btn plink" href="${GH+p.g}" target="_blank" rel="noopener"><i class="fab fa-github"></i>${tr(UI.gh)}</a>`:''}</div>`;
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderList()});
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b)sel(+b.dataset.idx)});
